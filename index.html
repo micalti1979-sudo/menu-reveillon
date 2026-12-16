@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Menu">
-<script>window.goFull=()=>{try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement)){const r=f.call(e,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}catch(x){}};</script>
+<script>if(location.search.includes('jeux'))document.documentElement.classList.add('jeux');window.goFull=()=>{try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement)){const r=f.call(e,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}catch(x){}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -147,6 +147,8 @@ footer .btns{justify-content:center}
 .bap svg{width:clamp(40px,6vw,64px);height:auto;overflow:visible}
 .bap .fork{transform-origin:50% 90%;animation:clinkR 2.4s ease-in-out infinite}.bap .knife{transform-origin:50% 90%;animation:clinkL 2.4s ease-in-out infinite}
 .cloche{animation:lid 3.6s ease-in-out infinite}
+html.jeux header,html.jeux nav,html.jeux main,html.jeux footer,html.jeux #bap,html.jeux #player,html.jeux #bokeh{display:none!important}
+html.jeux .games{border-top:0;padding-top:20px}html.jeux body{padding-bottom:20px}
 /* jeux */
 .games{border-top:1px solid #e7bf5a33;position:relative;z-index:1}
 .games h2{margin:0;text-align:center;font-size:clamp(52px,8vw,96px);line-height:1}
@@ -716,7 +718,7 @@ $('track').addEventListener('change',()=>{const was=playing;if(mikaA&&!mikaA.pau
 $('play').addEventListener('click',toggle);
 $('go').addEventListener('click',()=>{window.goFull();if(!playing&&(track()!=='own'||ownA))toggle();show();document.getElementById('aperitif').scrollIntoView({behavior:still?'auto':'smooth'})});
 $('boom').addEventListener('click',show);$('boom2').addEventListener('click',show);
-setTimeout(show,600);
+if(!location.search.includes('jeux'))setTimeout(show,600);
 
 /* v2 : bokeh, étincelles au toucher, effets sonores */
 const bk=$('bokeh');bk.innerHTML=Array.from({length:18},()=>{const z=R(30,140);return`<i style="width:${z.toFixed(0)}px;height:${z.toFixed(0)}px;left:${R(-5,95).toFixed(0)}%;top:${R(0,100).toFixed(0)}%;--d:${R(9,20).toFixed(1)}s;--dl:${R(-20,0).toFixed(1)}s;--x:${R(-60,60).toFixed(0)}px;--y:${R(-120,40).toFixed(0)}px"></i>`}).join('');
