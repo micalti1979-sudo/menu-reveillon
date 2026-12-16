@@ -402,21 +402,43 @@ station(6,(s)=>{
 
 /* 7 : fromages */
 station(7,(s)=>{
+ const TOP=.18;
  s.add(mesh(new RoundedBoxGeometry(4.4,.18,2.6,4,.06),M.wood,0,.09,0));
- const wedge=(w,h,d,mat,rindMat)=>{const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(w,0);sh.lineTo(w,h);sh.lineTo(0,0);const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2});g.translate(-w/2,0,-d/2);const m=mesh(g,mat);m.rotation.x=-Math.PI/2;m.rotation.z=0;return m};
- const comte=new THREE.Group();const cw=mesh(new THREE.CylinderGeometry(1.2,1.2,.6,24,1,false,0,Math.PI/4),M.cheese);comte.add(cw);const cr=mesh(new THREE.CylinderGeometry(1.21,1.21,.61,24,1,true,0,Math.PI/4),M.rind);comte.add(cr);comte.position.set(-1.9,.5,.4);comte.rotation.y=-.6;s.add(comte);
- const emm=new THREE.Group();emm.add(mesh(new THREE.CylinderGeometry(1,1,.5,24,1,false,0,Math.PI/5),col(0xf7e3a0,.5)));emm.position.set(-1.7,.45,-.6);emm.rotation.y=.9;s.add(emm);
- for(let i=0;i<5;i++)emm.add(mesh(new THREE.SphereGeometry(.08,12,8),col(0xd9b24c,.6),Math.sin(.3+i*.12)*R(.3,.85),R(-.15,.15),Math.cos(.3+i*.12)*R(.3,.85)));
- const ch=mesh(new THREE.CylinderGeometry(.32,.32,1.6,40),M.chevre,.1,.5,-.7);ch.rotation.z=Math.PI/2;ch.rotation.y=.2;s.add(ch);
- const slice=mesh(new THREE.CylinderGeometry(.32,.32,.1,40),M.chevre,1.0,.25,-.85);s.add(slice);
- const pave=mesh(new RoundedBoxGeometry(.8,.4,.8,3,.06),col(0xefe0b8,.85),.1,.4,.5);pave.rotation.y=.4;s.add(pave);
- const mar=mesh(new RoundedBoxGeometry(.9,.4,.9,3,.04),M.maroilles,1.2,.4,.5);mar.rotation.y=-.3;s.add(mar);
- for(let i=0;i<7;i++){const l=mesh(new THREE.BoxGeometry(.9,.02,.02),col(0xb2561a,.7),0,.21,-.35+i*.12);mar.add(l)}
- // raisins
- const grapes=(x,z,c)=>{const g=new THREE.Group();const m=col(c,.15,{clearcoat:1,sheen:.4});let k=0;for(let r=0;r<6;r++)for(let i=0;i<6-r;i++){const a=i/(6-r)*Math.PI*2+r;g.add(mesh(new THREE.SphereGeometry(.13,16,12),m,Math.cos(a)*(.32-r*.05),.9-r*.15+R(-.03,.03),Math.sin(a)*(.32-r*.05)))}g.position.set(x,.1,z);g.rotation.z=Math.PI;g.position.y=1.25;return g};
- s.add(grapes(.9,1.3,0x4a1d52),grapes(1.5,1.0,0xb7cf5e));
- [[-.6,1.0],[-.3,1.2],[-.9,1.25]].forEach(([x,z])=>s.add(mesh(lumpy(new THREE.SphereGeometry(.16,16,12),.15,14),col(0xa8743a,.7),x,.3,z)));
- // bouteille et verre
+ // grain du bois
+ for(let i=0;i<9;i++){const l=mesh(new THREE.BoxGeometry(4.2,.004,.012),col(0x6b3f1c,.8),0,TOP+.001,-1.15+i*.29+Math.sin(i)*.05);l.castShadow=false;s.add(l)}
+ // part de fromage posée sur la planche : secteur extrudé + croûte sur l'arc
+ const sector=(r,h,ang,mat,rind,rw=.05)=>{
+  const sh=new THREE.Shape();sh.moveTo(0,0);sh.absarc(0,0,r,-ang/2,ang/2,false);sh.lineTo(0,0);
+  const o={depth:h,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:40};
+  const g=new THREE.Group();const m=mesh(new THREE.ExtrudeGeometry(sh,o),mat);m.rotation.x=-Math.PI/2;m.position.y=.012;g.add(m);
+  if(rind){const rs=new THREE.Shape();rs.absarc(0,0,r+.014,-ang/2,ang/2,false);rs.absarc(0,0,r-rw,ang/2,-ang/2,true);const rm=mesh(new THREE.ExtrudeGeometry(rs,{...o,depth:h+.004,bevelSize:.006,bevelThickness:.006}),rind);rm.rotation.x=-Math.PI/2;rm.position.y=.01;g.add(rm)}
+  g.userData.face=(d,y,side,disc)=>{const a=side*ang/2;const u=new THREE.Vector3(Math.cos(a),0,-Math.sin(a));const n=new THREE.Vector3(-Math.sin(a)*side,0,-Math.cos(a)*side);disc.position.copy(u.multiplyScalar(d)).add(new THREE.Vector3(0,y,0)).addScaledVector(n,.004);disc.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n);g.add(disc)};
+  return g};
+ // Comté
+ const comte=sector(1.05,.5,.72,col(0xf0cf6e,.55,{sheen:.3,sheenColor:new THREE.Color(0xfff0b0)}),col(0x9a6a2c,.85));comte.position.set(-.75,TOP,-.3);comte.rotation.y=Math.PI+.28;s.add(comte);
+ // Emmental (avec trous)
+ const emm=sector(.85,.42,.62,col(0xf6e3a1,.5),col(0xe9c766,.6),.03);emm.position.set(-.45,TOP,.35);emm.rotation.y=Math.PI+1.05;s.add(emm);
+ const hole=col(0xc9a44a,.8);[[.35,.15,1,.07],[.6,.28,1,.05],[.5,.1,-1,.06],[.25,.3,-1,.045],[.68,.14,-1,.04]].forEach(([d,y,sd,r])=>emm.userData.face(d,y,sd,mesh(new THREE.CircleGeometry(r,20),hole)));
+ // Brie
+ const brie=sector(.9,.26,.5,col(0xf6e9bd,.6),col(0xfbf7ee,.95,{sheen:1,sheenColor:new THREE.Color(0xffffff)}),.035);brie.position.set(-.05,TOP,.85);brie.rotation.y=-.05;s.add(brie);
+ const bt=mesh(new THREE.CircleGeometry(.89,40,-.25,.5),col(0xfbf7ee,.95));bt.rotation.x=-Math.PI/2;bt.position.y=.28;brie.add(bt);
+ // bûche de chèvre couchée + rondelle
+ const ch=mesh(new THREE.CylinderGeometry(.3,.3,1.3,40),M.chevre,.35,TOP+.3,-.78);ch.rotation.z=Math.PI/2;ch.rotation.y=.12;s.add(ch);
+ const ash=mesh(new THREE.CylinderGeometry(.302,.302,1.28,40,1,true),col(0x6d6a66,.95,{transparent:true,opacity:.35}),0,0,0);ch.add(ash);
+ const sl=mesh(new THREE.CylinderGeometry(.3,.3,.09,40),M.chevre,1.3,TOP+.045,-.95);sl.rotation.x=.0;s.add(sl);
+ // Maroilles
+ const mar=mesh(new RoundedBoxGeometry(.85,.38,.85,3,.05),M.maroilles,1.55,TOP+.19,.0);mar.rotation.y=-.3;s.add(mar);
+ for(let i=0;i<7;i++){const l=mesh(new THREE.BoxGeometry(.86,.012,.02),col(0xb2561a,.7),0,.191,-.33+i*.11);mar.add(l)}
+ // grappes de raisin couchées sur la planche
+ const bunch=(x,z,ry,c)=>{const g=new THREE.Group();const m=col(c,.15,{clearcoat:1,clearcoatRoughness:.15,sheen:.4});const gr=.11;
+  for(let i=0;i<8;i++){const t=i/7,ax=t*.95,R0=.26*(1-t*.75);const n=Math.max(1,Math.round(R0*28));for(let k=0;k<n;k++){const a=k/n*Math.PI*2+i*.7;const yy=TOP+R0+gr+Math.sin(a)*R0;if(yy-gr<TOP-.001)continue;g.add(mesh(new THREE.SphereGeometry(gr,16,12),m,ax,yy,Math.cos(a)*R0))}}
+  const st=mesh(new THREE.CylinderGeometry(.018,.025,.35,6),col(0x6b4a22,.8),-.18,TOP+.42,0);st.rotation.z=1.2;g.add(st);
+  g.position.set(x,0,z);g.rotation.y=ry;return g};
+ s.add(bunch(.75,.55,-.5,0x4a1d52),bunch(1.15,.95,.25,0xb7cf5e));
+ // noix
+ [[-1.75,.95],[-1.5,1.1],[-1.9,.7],[-1.35,.85]].forEach(([x,z])=>s.add(mesh(lumpy(new THREE.SphereGeometry(.14,16,12),.15,14),col(0xa8743a,.7),x,TOP+.12,z)));
+ // couteau à fromage
+ const kn=new THREE.Group();kn.add(mesh(new RoundedBoxGeometry(.55,.03,.12,2,.012),M.silver,.28,0,0));kn.add(mesh(new RoundedBoxGeometry(.5,.07,.1,3,.03),col(0x2a1a10,.4),-.25,0,0));kn.position.set(.6,TOP+.04,-.28);kn.rotation.y=.35;s.add(kn);
 });
 
 /* 8 : dessert */
