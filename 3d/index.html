@@ -528,7 +528,7 @@ const camPos=new THREE.Vector3(),look=new THREE.Vector3();
 const frame=()=>{const rdt=Math.min(.3,clock.getDelta()),dt=Math.min(.05,rdt),t=clock.elapsedTime;
  target=prog2();cur+=(target-cur)*Math.min(1,rdt*5);
  const y=-cur*SP;const sway=Math.sin(t*.25)*.6;
- const far=innerWidth<900?10.2:9.2;camPos.set(Math.sin(t*.2)*.8+sway*.3,y+3.4,far);camera.position.copy(camPos);look.set(0,y+1.0,0);camera.lookAt(look);
+ const far=innerWidth<900?14.5:12.5;camPos.set(Math.sin(t*.2)*.8+sway*.3,y+4.4,far);camera.position.copy(camPos);look.set(0,y+1.5,0);camera.lookAt(look);
  key.position.set(4,y+8,6);key.target.position.set(0,y,0);rimL.position.set(-4,y+3,-4);fill.position.set(3,y+2,5);
  const near=Math.round(cur);ST.forEach((s,i)=>{const vis=Math.abs(i-cur)<1.05;s.g.visible=vis;if(vis)s.spin.rotation.y+=dt*(i===0?.1:.18)});
  if(near!==lastDot){lastDot=near;[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===near));if(!seen.has(near)&&near>0){seen.add(near);setTimeout(()=>randomBurst(true),200)}}
