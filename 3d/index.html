@@ -133,7 +133,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(renderer);
 scene.environment=pmrem.fromScene(new RoomEnvironment(renderer),.04).texture;
-const camera=new THREE.PerspectiveCamera(36,1,.1,200);
+const camera=new THREE.PerspectiveCamera(36,1,.5,200);
 
 /* fond : dégradé chaud */
 {const cv=document.createElement('canvas');cv.width=2;cv.height=256;const g=cv.getContext('2d'),gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#2a1806');gr.addColorStop(.55,'#0d0805');gr.addColorStop(1,'#050302');g.fillStyle=gr;g.fillRect(0,0,2,256);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;scene.background=t}
@@ -405,26 +405,25 @@ station(7,(s)=>{
  const TOP=.18;
  s.add(mesh(new RoundedBoxGeometry(4.4,.18,2.6,4,.06),M.wood,0,.09,0));
  // grain du bois
- for(let i=0;i<9;i++){const l=mesh(new THREE.BoxGeometry(4.2,.004,.012),col(0x6b3f1c,.8),0,TOP+.001,-1.15+i*.29+Math.sin(i)*.05);l.castShadow=false;s.add(l)}
- // part de fromage posée sur la planche : secteur extrudé + croûte sur l'arc
- const sector=(r,h,ang,mat,rind,rw=.05)=>{
-  const sh=new THREE.Shape();sh.moveTo(0,0);sh.absarc(0,0,r,-ang/2,ang/2,false);sh.lineTo(0,0);
-  const o={depth:h,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2,curveSegments:40};
-  const g=new THREE.Group();const m=mesh(new THREE.ExtrudeGeometry(sh,o),mat);m.rotation.x=-Math.PI/2;m.position.y=.012;g.add(m);
-  if(rind){const rs=new THREE.Shape();rs.absarc(0,0,r+.014,-ang/2,ang/2,false);rs.absarc(0,0,r-rw,ang/2,-ang/2,true);const rm=mesh(new THREE.ExtrudeGeometry(rs,{...o,depth:h+.004,bevelSize:.006,bevelThickness:.006}),rind);rm.rotation.x=-Math.PI/2;rm.position.y=.01;g.add(rm)}
-  g.userData.face=(d,y,side,disc)=>{const a=side*ang/2;const u=new THREE.Vector3(Math.cos(a),0,-Math.sin(a));const n=new THREE.Vector3(-Math.sin(a)*side,0,-Math.cos(a)*side);disc.position.copy(u.multiplyScalar(d)).add(new THREE.Vector3(0,y,0)).addScaledVector(n,.004);disc.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n);g.add(disc)};
+ for(let i=0;i<9;i++){const l=mesh(new THREE.BoxGeometry(4.2,.004,.012),col(0x6b3f1c,.8),0,TOP+.003,-1.15+i*.29+Math.sin(i)*.05);l.castShadow=false;s.add(l)}
+ // part de fromage : pâte + croûte en volumes séparés qui ne se chevauchent pas (pas de z-fighting en rotation)
+ const sector=(r,h,ang,mat,rind,rw=.05,topRind=0)=>{
+  const g=new THREE.Group();const o={bevelEnabled:false,curveSegments:48};
+  const wedge=(rr,d,m,y)=>{const sh=new THREE.Shape();sh.moveTo(0,0);sh.absarc(0,0,rr,-ang/2,ang/2,false);sh.lineTo(0,0);const e=mesh(new THREE.ExtrudeGeometry(sh,{...o,depth:d}),m);e.rotation.x=-Math.PI/2;e.position.y=y;g.add(e)};
+  wedge(r,h-topRind,mat,0);
+  if(topRind)wedge(r+rw,topRind,rind,h-topRind);
+  if(rind){const rs=new THREE.Shape();rs.absarc(0,0,r+rw,-ang/2,ang/2,false);rs.absarc(0,0,r,ang/2,-ang/2,true);const rm=mesh(new THREE.ExtrudeGeometry(rs,{...o,depth:h-topRind}),rind);rm.rotation.x=-Math.PI/2;g.add(rm)}
+  g.userData.face=(d,y,side,disc)=>{const a=side*ang/2;const u=new THREE.Vector3(Math.cos(a),0,-Math.sin(a));const n=new THREE.Vector3(-Math.sin(a)*side,0,-Math.cos(a)*side);disc.position.copy(u.multiplyScalar(d)).add(new THREE.Vector3(0,y,0)).addScaledVector(n,.012);disc.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),n);g.add(disc)};
   return g};
  // Comté
  const comte=sector(1.05,.5,.72,col(0xf0cf6e,.55,{sheen:.3,sheenColor:new THREE.Color(0xfff0b0)}),col(0x9a6a2c,.85));comte.position.set(-.75,TOP,-.3);comte.rotation.y=Math.PI+.28;s.add(comte);
  // Emmental (avec trous)
  const emm=sector(.85,.42,.62,col(0xf6e3a1,.5),col(0xe9c766,.6),.03);emm.position.set(-.45,TOP,.35);emm.rotation.y=Math.PI+1.05;s.add(emm);
- const hole=col(0xc9a44a,.8);[[.35,.15,1,.07],[.6,.28,1,.05],[.5,.1,-1,.06],[.25,.3,-1,.045],[.68,.14,-1,.04]].forEach(([d,y,sd,r])=>emm.userData.face(d,y,sd,mesh(new THREE.CircleGeometry(r,20),hole)));
+ const hole=col(0xc9a44a,.8,{polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});[[.35,.15,1,.07],[.6,.28,1,.05],[.5,.1,-1,.06],[.25,.3,-1,.045],[.68,.14,-1,.04]].forEach(([d,y,sd,r])=>emm.userData.face(d,y,sd,mesh(new THREE.CircleGeometry(r,20),hole)));
  // Brie
- const brie=sector(.9,.26,.5,col(0xf6e9bd,.6),col(0xfbf7ee,.95,{sheen:1,sheenColor:new THREE.Color(0xffffff)}),.035);brie.position.set(-.05,TOP,.85);brie.rotation.y=-.05;s.add(brie);
- const bt=mesh(new THREE.CircleGeometry(.89,40,-.25,.5),col(0xfbf7ee,.95));bt.rotation.x=-Math.PI/2;bt.position.y=.28;brie.add(bt);
+ const brie=sector(.9,.27,.5,col(0xf6e9bd,.6),col(0xfbf7ee,.95,{sheen:1,sheenColor:new THREE.Color(0xffffff)}),.035,.035);brie.position.set(-.05,TOP,.85);brie.rotation.y=-.05;s.add(brie);
  // bûche de chèvre couchée + rondelle
  const ch=mesh(new THREE.CylinderGeometry(.3,.3,1.3,40),M.chevre,.35,TOP+.3,-.78);ch.rotation.z=Math.PI/2;ch.rotation.y=.12;s.add(ch);
- const ash=mesh(new THREE.CylinderGeometry(.302,.302,1.28,40,1,true),col(0x6d6a66,.95,{transparent:true,opacity:.35}),0,0,0);ch.add(ash);
  const sl=mesh(new THREE.CylinderGeometry(.3,.3,.09,40),M.chevre,1.3,TOP+.045,-.95);sl.rotation.x=.0;s.add(sl);
  // Maroilles
  const mar=mesh(new RoundedBoxGeometry(.85,.38,.85,3,.05),M.maroilles,1.55,TOP+.19,.0);mar.rotation.y=-.3;s.add(mar);
