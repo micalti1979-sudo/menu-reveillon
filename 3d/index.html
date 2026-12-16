@@ -60,6 +60,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
 #load .script{font-size:64px}
 #prog{width:200px;height:3px;background:#e7bf5a33;margin:14px auto 0;border-radius:2px;overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.hero .card{padding:14px 18px 16px}@media(max-width:600px){.hero h1{font-size:76px}.hero .sub{font-size:28px}.hero .hint{display:none}.count{margin:6px 0 10px}.count b{font-size:24px}}
 @media(min-width:900px){.s{justify-content:flex-end;align-items:center;padding-bottom:70px}}
 </style>
 </head>
@@ -499,7 +500,8 @@ const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.38,.4,.9);if(!locati
 const size=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);camera.aspect=w/h;
  const wide=w>=900;camera.fov=wide?34:(w/h<.6?52:42);
  if(wide)camera.setViewOffset(w,h,w*.18,0,w,h);else camera.setViewOffset(w,h,0,h*.2,w,h);camera.updateProjectionMatrix()};
-addEventListener("resize",size);size();if(location.search.includes("dbg"))window.D={scene,ST,composer,renderer,camera,bloom};
+let heroK=-1;const heroOff=k=>{if(innerWidth>=900||Math.abs(k-heroK)<.002)return;heroK=k;const w=innerWidth,h=innerHeight;camera.setViewOffset(w,h,0,h*(.2+.07*k),w,h);camera.updateProjectionMatrix()};
+addEventListener("resize",()=>{heroK=-1;size()});size();if(location.search.includes("dbg"))window.D={scene,ST,composer,renderer,camera,bloom};
 
 /* défilement */
 const secs=[...document.querySelectorAll('.s')];
@@ -536,7 +538,7 @@ const camPos=new THREE.Vector3(),look=new THREE.Vector3();
 const frame=()=>{const rdt=Math.min(.3,clock.getDelta()),dt=Math.min(.05,rdt),t=clock.elapsedTime;
  target=prog2();cur+=(target-cur)*Math.min(1,rdt*5);
  const y=-cur*SP;const sway=Math.sin(t*.25)*.6;
- const far=innerWidth<900?14.5:12.5;camPos.set(Math.sin(t*.2)*.8+sway*.3,y+4.4,far);camera.position.copy(camPos);look.set(0,y+1.5,0);camera.lookAt(look);
+ const far=innerWidth<900?14.5:12.5;camPos.set(Math.sin(t*.2)*.8+sway*.3,y+4.4,far);camera.position.copy(camPos);heroOff(Math.max(0,1-cur));look.set(0,y+1.5,0);camera.lookAt(look);
  key.position.set(4,y+8,6);key.target.position.set(0,y,0);rimL.position.set(-4,y+3,-4);fill.position.set(3,y+2,5);
  const near=Math.round(cur);ST.forEach((s,i)=>{const vis=Math.abs(i-cur)<1.05;s.g.visible=vis;if(vis)s.spin.rotation.y+=dt*(i===0?.1:.18)});
  if(near!==lastDot){lastDot=near;[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===near));if(!seen.has(near)&&near>0){seen.add(near);setTimeout(()=>randomBurst(true),200)}}
