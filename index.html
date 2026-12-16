@@ -56,6 +56,7 @@ li::before{content:"✦";position:absolute;left:0;top:.05em;color:var(--gold);an
 @keyframes tw{50%{opacity:.35;transform:scale(.7)}}
 .pair{display:block;color:var(--mute);font-style:italic;font-size:.85em}
 
+body{padding-bottom:84px}
 footer{text-align:center;border-top:1px solid #e7bf5a33}
 footer h2{margin:0;font-size:clamp(64px,11vw,140px);line-height:1}
 footer p{margin:.4em auto 1.2em;max-width:36em;color:var(--mute);font-size:20px}
@@ -330,10 +331,10 @@ footer .btns{justify-content:center}
  <h2 class="script goldtxt">Bonne année !</h2>
  <p>Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p>
  <div class="btns"><button id="boom2">Tirer un feu d'artifice</button></div>
- <p class="small">Musique : « Le Beau Danube bleu » de Johann Strauss fils, la valse du concert du Nouvel An de Vienne, « Disco 76 », un morceau original dans l'esprit des années 70, et « Auld Lang Syne » en swing, orchestrés et joués en direct par votre navigateur. Vous pouvez aussi choisir votre propre morceau dans le lecteur.</p>
+ <p class="small">Musique d'ouverture : « GG Hanoii », composée par Mika. Également au choix : « Le Beau Danube bleu » de Johann Strauss fils, la valse du concert du Nouvel An de Vienne, « Disco 76 », un morceau original dans l'esprit des années 70, et « Auld Lang Syne » en swing, orchestrés et joués en direct par votre navigateur. Vous pouvez aussi choisir votre propre morceau dans le lecteur.</p>
 </footer>
 
-<div id="player"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><label class="vh" for="track">Morceau</label><select id="track"><option value="waltz">Valse de minuit · Le Beau Danube bleu</option><option value="disco">Disco 76 · ambiance années 70</option><option value="jazz">Auld Lang Syne · swing jazz</option><option value="own">Ma propre musique…</option></select><input type="file" id="own" accept="audio/*" hidden><button id="play" aria-pressed="false">Musique</button></div>
+<div id="player"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><label class="vh" for="track">Morceau</label><select id="track"><option value="mika">GG Hanoii · musique de Mika</option><option value="waltz">Valse de minuit · Le Beau Danube bleu</option><option value="disco">Disco 76 · ambiance années 70</option><option value="jazz">Auld Lang Syne · swing jazz</option><option value="own">Ma propre musique…</option></select><input type="file" id="own" accept="audio/*" hidden><button id="play" aria-pressed="false">Musique</button></div>
 
 <script>
 {
@@ -696,12 +697,15 @@ const stopMusic=()=>{playing=false;clearInterval(timer);if(ac){master.gain.setTa
 const ui=()=>{$('player').classList.toggle('on',playing);$('play').textContent=playing?'Couper':'Musique';$('play').setAttribute('aria-pressed',playing)};
 const track=()=>$('track').value;
 let ownA=null;
+let mikaA=null;const mika=()=>{if(!mikaA){mikaA=new Audio('musique.mp3');mikaA.loop=true;mikaA.preload='auto'}return mikaA};
+let beatT=0;const mikaFx=()=>{clearInterval(beatT);beatT=setInterval(()=>{if(playing&&track()==='mika')launch(undefined,Math.random()<.4)},2300)};
 const toggle=()=>{try{
- if(track()==='own'){if(!ownA){$('own').click();return}if(playing){ownA.pause();playing=false}else{ownA.play().catch(()=>{});playing=true}}
+ if(track()==='mika'){const a=mika();if(playing){a.pause();playing=false;clearInterval(beatT)}else{a.play().catch(()=>{playing=false;ui()});playing=true;mikaFx()}}
+ else if(track()==='own'){if(!ownA){$('own').click();return}if(playing){ownA.pause();playing=false}else{ownA.play().catch(()=>{});playing=true}}
  else if(playing)stopMusic();else startMusic()}catch(err){playing=false}ui()};
-$('own').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(playing&&!ownA)stopMusic();if(ownA){ownA.pause();URL.revokeObjectURL(ownA.src)}ownA=new Audio(URL.createObjectURL(f));ownA.loop=true;ownA.play().then(()=>{playing=true;ui()}).catch(()=>{playing=false;ui()});const o=$('track').querySelector('[value=own]');o.textContent=f.name.replace(/\.[^.]+$/,'').slice(0,40)});
-$('track').addEventListener('change',()=>{const was=playing;if(ownA&&!ownA.paused){ownA.pause()}else if(playing)stopMusic();playing=false;
- if(track()==='own'){if(!ownA)$('own').click();else{ownA.currentTime=0;ownA.play().catch(()=>{});playing=true}}else if(was)startMusic();ui()});
+$('own').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(mikaA)mikaA.pause();if(playing&&!ownA)stopMusic();if(ownA){ownA.pause();URL.revokeObjectURL(ownA.src)}ownA=new Audio(URL.createObjectURL(f));ownA.loop=true;ownA.play().then(()=>{playing=true;ui()}).catch(()=>{playing=false;ui()});const o=$('track').querySelector('[value=own]');o.textContent=f.name.replace(/\.[^.]+$/,'').slice(0,40)});
+$('track').addEventListener('change',()=>{const was=playing;if(mikaA&&!mikaA.paused){mikaA.pause();clearInterval(beatT)}else if(ownA&&!ownA.paused){ownA.pause()}else if(playing)stopMusic();playing=false;
+ if(track()==='own'){if(!ownA)$('own').click();else{ownA.currentTime=0;ownA.play().catch(()=>{});playing=true}}else if(track()==='mika'){if(was){mika().play().catch(()=>{});playing=true;mikaFx()}}else if(was)startMusic();ui()});
 $('play').addEventListener('click',toggle);
 $('go').addEventListener('click',()=>{if(!playing&&(track()!=='own'||ownA))toggle();show();document.getElementById('aperitif').scrollIntoView({behavior:still?'auto':'smooth'})});
 $('boom').addEventListener('click',show);$('boom2').addEventListener('click',show);
