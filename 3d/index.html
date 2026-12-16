@@ -32,6 +32,7 @@ h2{font-size:clamp(46px,8vw,66px);margin-bottom:6px}
 ul{list-style:none;margin:0;padding:0}
 li{position:relative;padding-left:28px;margin:0 0 6px;font-size:clamp(18px,2.2vw,22px);line-height:1.35}
 li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.accord{margin:10px 0 0;padding-top:8px;border-top:1px dashed #e7bf5a55;color:var(--gold2);font-style:italic;font-size:clamp(17px,2vw,20px);line-height:1.35}.accord b{font-style:normal;color:var(--gold)}
 .pair{display:block;color:var(--mute);font-style:italic;font-size:.9em}
 .hero .card{text-align:center}
 .hero h1{font-size:clamp(84px,18vw,150px);line-height:.95}
@@ -47,7 +48,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
 .hint{font-size:15px;color:var(--mute);margin:10px 0 0;text-align:center}
 #bar{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;align-items:center;padding:6px;border-radius:999px;background:#120c05ee;border:1px solid #e7bf5a77;box-shadow:0 10px 30px #000a}
 #bar button{min-height:44px;padding:10px 16px;font-size:17px}
-#dots{display:flex;gap:6px;padding:0 6px}
+#dots{display:flex;gap:6px;padding:0 6px}@media(max-width:480px){#dots{display:none}#bar button{padding:10px 14px}}
 #dots i{width:7px;height:7px;border-radius:50%;background:#e7bf5a55;transition:.3s}
 #dots i.on{background:var(--gold2);transform:scale(1.5)}
 #jx{position:fixed;inset:0;z-index:30;background:#0b0805f2;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
@@ -79,25 +80,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
  <li>Petits fours made in tonton qui pique</li>
  <li>Pain surprise de la mer</li>
  <li>Pain surprise de la campagne</li>
- <li>Champagne rémois pour faire couler</li></ul></div></section>
+ <li>Champagne rémois pour faire couler</li></ul><p class="accord"><b>Accord :</b> Champagne brut de Reims</p></div></section>
 <section class="s" id="s3"><div class="card"><h2 class="script gold">Entrée</h2><ul>
  <li>Foie gras du Sud-Ouest accompagné d'un petit moelleux qui passe bien</li>
- <li>Saumon fumé dégustation avec son p'tit blanc</li></ul></div></section>
+ <li>Saumon fumé dégustation avec son p'tit blanc</li></ul><p class="accord"><b>Accord :</b> Jurançon moelleux avec le foie gras, Sancerre blanc avec le saumon</p></div></section>
 <section class="s" id="s4"><div class="card"><h2 class="script gold">Trou normand</h2><ul>
- <li>Petit sorbet de pomme sur un lit de calva</li></ul></div></section>
+ <li>Petit sorbet de pomme sur un lit de calva</li></ul><p class="accord"><b>Accord :</b> Calvados du Pays d'Auge</p></div></section>
 <section class="s" id="s5"><div class="card"><h2 class="script gold">Plat</h2><ul>
- <li>Plateaux de fruits de mer du coin<span class="pair">arrosés d'un bon blanc d'Alsace</span></li></ul></div></section>
+ <li>Plateaux de fruits de mer du coin<span class="pair">arrosés d'un bon blanc d'Alsace</span></li></ul><p class="accord"><b>Accord :</b> Riesling d'Alsace</p></div></section>
 <section class="s" id="s6"><div class="card"><h2 class="script gold">Fromage</h2><ul>
- <li>Plateau de fromage avec un panaché divin de comté, chèvre, emmental, pavé et autre maroilles<span class="pair">avec un bon bordeaux pas tout jeune</span></li></ul></div></section>
+ <li>Plateau de fromage avec un panaché divin de comté, chèvre, emmental, pavé et autre maroilles<span class="pair">avec un bon bordeaux pas tout jeune</span></li></ul><p class="accord"><b>Accord :</b> Bordeaux rouge, Saint-Émilion</p></div></section>
 <section class="s" id="s7"><div class="card"><h2 class="script gold">Dessert</h2><ul>
  <li>Gâteau glacé aux fruits</li>
  <li>Omelette norvégienne à l'ancienne</li>
- <li>Champagne pour arroser la nouvelle année</li></ul></div></section>
+ <li>Champagne pour arroser la nouvelle année</li></ul><p class="accord"><b>Accord :</b> Champagne demi-sec</p></div></section>
 <section class="s" id="s8"><div class="card"><h2 class="script gold">Petites douceurs</h2><p class="pair" style="margin:-4px 0 8px;font-size:20px">pour prolonger la soirée</p><ul>
  <li>Assortiment de macarons</li>
  <li>Fruits secs</li>
  <li>Bonbons pour les gourmands</li>
- <li>Café, soft, dijo pour les gaillards</li></ul></div></section>
+ <li>Café, soft, dijo pour les gaillards</li></ul><p class="accord"><b>Accord :</b> Armagnac ou Cognac avec le café</p></div></section>
 <section class="s" id="s9"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><div class="btns"><button id="boom">Tirer un feu d'artifice</button><button class="ghost" data-jeux>Jouer aux jeux</button></div></div></section>
 
 <div id="bar"><button id="prev" class="ghost" aria-label="Plat précédent">‹</button><div id="dots" aria-hidden="true"></div><button id="next" class="ghost" aria-label="Plat suivant">›</button><button id="play" aria-pressed="false">Musique</button><button id="fs" class="ghost" aria-label="Plein écran" hidden>⛶</button><button class="ghost" data-jeux aria-label="Jeux">🎲</button></div>
@@ -201,6 +202,56 @@ const wineGlass=(liqMat,stemMat=M.glass,fill=.4)=>{const g=new THREE.Group();
  const h=1.02+fill*1.1,r=fill<.4?.42:.45;g.add(lathe([[0,1.03],[.08,1.05],[.29,1.17],[.42,1.4],[.44,Math.min(h,1.75)],[0,Math.min(h,1.75)]],liqMat,48));
  g.add(contact(.6));return g};
 
+/* bouteille qui verse dans le verre */
+renderer.localClippingEnabled=true;
+const GL={
+ flute:{out:[[0,0],[.42,0],[.44,.02],[.38,.04],[.05,.08],[.035,.2],[.03,1.05],[.05,1.12],[.16,1.3],[.27,1.7],[.31,2.15],[.32,2.5],[.315,2.5]],liq:[[0,1.13],[.05,1.14],[.155,1.31],[.26,1.7],[.3,2.1],[.305,2.45]],lvl:2.15,rim:2.5,foam:true},
+ wine:{out:[[0,0],[.46,0],[.47,.02],[.4,.04],[.05,.08],[.035,.2],[.03,.95],[.08,1.02],[.3,1.15],[.44,1.4],[.46,1.7],[.4,2.0],[.36,2.15],[.355,2.15]],liq:[[0,1.03],[.08,1.05],[.29,1.17],[.42,1.4],[.445,1.7],[.4,1.98]],lvl:1.45,rim:2.15},
+ shot:{out:[[0,0],[.25,0],[.27,.02],[.3,.9],[.29,.9]],liq:[[0,.06],[.24,.06],[.27,.55],[.285,.85]],lvl:.55,rim:.9},
+ snifter:{out:[[0,0],[.36,0],[.37,.02],[.3,.04],[.04,.08],[.035,.35],[.15,.42],[.42,.62],[.48,.85],[.4,1.1],[.3,1.25],[.295,1.25]],liq:[[0,.4],[.15,.43],[.4,.62],[.46,.8],[.45,.95]],lvl:.68,rim:1.25}};
+const BT={
+ champ:{pts:[[0,0],[.5,0],[.52,.06],[.52,1.8],[.45,2.2],[.25,2.6],[.18,2.85],[.18,3.25],[0,3.25]],foil:[[.24,2.62],[.27,2.6],[.2,2.9],[.2,3.35],[0,3.36]],glass:0x0d3a1c,cap:0xf0cd7a,ly:1.05,lr:.525},
+ bord:{pts:[[0,0],[.42,0],[.44,.05],[.44,1.9],[.38,2.2],[.2,2.5],[.15,2.7],[.15,3.2],[.17,3.25],[0,3.25]],foil:[[.152,2.85],[.165,2.86],[.165,3.27],[0,3.28]],glass:0x0d3a1c,cap:0x6a1022,ly:1.0,lr:.445},
+ alsace:{pts:[[0,0],[.36,0],[.38,.05],[.38,1.7],[.3,2.3],[.17,2.85],[.14,3.4],[.15,3.5],[0,3.5]],foil:[[.142,3.1],[.155,3.1],[.155,3.52],[0,3.53]],glass:0x3e7a2a,cap:0xc9a54a,ly:1.0,lr:.385},
+ moel:{pts:[[0,0],[.42,0],[.44,.05],[.44,1.9],[.38,2.2],[.2,2.5],[.15,2.7],[.15,3.2],[.17,3.25],[0,3.25]],foil:[[.152,2.85],[.165,2.86],[.165,3.27],[0,3.28]],glass:0xd9e6d0,cap:0xb8862a,ly:1.0,lr:.445,clear:true},
+ calva:{pts:[[0,0],[.58,0],[.6,.06],[.6,1.2],[.5,1.5],[.2,1.75],[.13,1.9],[.13,2.3],[0,2.3]],foil:[[.135,2.0],[.15,2.0],[.15,2.38],[0,2.4]],glass:0xd9e6d0,cap:0x8a1a1a,ly:.65,lr:.605,clear:true},
+ armag:{pts:[[0,0],[.5,0],[.55,.08],[.62,.6],[.55,1.1],[.25,1.45],[.12,1.6],[.12,2.0],[0,2.0]],foil:[[.125,1.7],[.14,1.7],[.14,2.08],[0,2.1]],glass:0xd9e6d0,cap:0x1a1a1a,ly:.6,lr:.6,clear:true}};
+const profR=(pts,y)=>{for(let i=1;i<pts.length;i++){const[a0,b0]=pts[i-1],[a1,b1]=pts[i];if(y<=b1&&y>=b0)return a0+(a1-a0)*((y-b0)/Math.max(1e-4,b1-b0))}return pts[pts.length-1][0]};
+const pourRig=(g,o)=>{const rig=new THREE.Group();rig.position.set(...(o.at||[-1.6,0,2.3]));rig.rotation.y=Math.PI-.85;g.add(rig);
+ const G=GL[o.glass],B=BT[o.bottle];
+ rig.add(lathe(G.out,M.glass,56));rig.add(contact(.6));
+ const lm=o.liq.clone();const plane=new THREE.Plane(new THREE.Vector3(0,-1,0),0);lm.clippingPlanes=[plane];lm.side=THREE.DoubleSide;
+ const top=G.liq[G.liq.length-1][1];const liq=lathe([...G.liq,[0,top]],lm,48);liq.castShadow=false;rig.add(liq);
+ const surf=mesh(new THREE.CircleGeometry(1,40),o.surf||o.liq,0,0,0);surf.rotation.x=-Math.PI/2;surf.castShadow=false;rig.add(surf);
+ // bouteille
+ const bm=new THREE.MeshPhysicalMaterial({color:B.glass,roughness:.06,clearcoat:1,transmission:B.clear?.85:.3,thickness:.4,ior:1.5,attenuationColor:new THREE.Color(B.glass),attenuationDistance:B.clear?2:.4});
+ const H=B.pts[B.pts.length-1][1];const bot=new THREE.Group();
+ const bl=lathe(B.pts,bm,48);bl.position.y=-H/2;bot.add(bl);
+ const fo=lathe(B.foil,new THREE.MeshStandardMaterial({color:B.cap,metalness:.8,roughness:.25}),32);fo.position.y=-H/2;bot.add(fo);
+ if(B.clear){const inner=lathe(B.pts.map(([r,y])=>[r*.9,Math.min(y,H*.55)]).filter((p,i,a)=>i===0||p[1]>a[i-1][1]-1e-6),o.liq,40);inner.position.y=-H/2+.04;bot.add(inner)}
+ const lab=mesh(new THREE.CylinderGeometry(B.lr,B.lr,.8,48,1,true,-Math.PI*.45,Math.PI*.9),new THREE.MeshStandardMaterial({map:labelTex(o.label,o.sub,o.lbg||'#efe3c6',o.lfg||'#5a1020'),roughness:.55}),0,B.ly-H/2+.4,0);lab.rotation.y=Math.PI*.5;bot.add(lab);
+ bot.scale.setScalar(o.bs||.72);rig.add(bot);
+ const h=H*(o.bs||.72);const th=115*Math.PI/180;
+ const piv=new THREE.Vector3(.45*h*Math.sin(th),G.rim+.35+.5*h*-Math.cos(th),0);
+ // filet
+ const sm=o.liq.clone();sm.clippingPlanes=[];const stream=mesh(new THREE.CylinderGeometry(1,1,1,10,1,true),sm);stream.castShadow=false;rig.add(stream);
+ const tip=new THREE.Vector3(),up=new THREE.Vector3(0,1,0),dir=new THREE.Vector3(),wp=new THREE.Vector3();
+ const bottom=G.liq[0][1]+.01;let t=R(0,3);
+ every(dt=>{t+=dt;const u=t%9;
+  const a=u<1.2?THREE.MathUtils.smoothstep(u,0,1.2):u<4.6?1:u<5.6?1-THREE.MathUtils.smoothstep(u,4.6,5.6):0;
+  const ang=(28+a*(115-28))*Math.PI/180+(a>.98?Math.sin(t*3)*.03:0);
+  bot.rotation.z=ang;bot.position.copy(piv).add(new THREE.Vector3(.3*(1-a),-.25*(1-a),0));
+  const f=u<1.1?0:u<4.6?THREE.MathUtils.smoothstep(u,1.1,4.6):u<7.8?1:1-THREE.MathUtils.smoothstep(u,7.8,8.8);
+  const lvl=bottom+(G.lvl-bottom)*f;
+  rig.getWorldPosition(wp);plane.constant=wp.y+lvl;
+  const r=profR(G.liq,lvl);surf.visible=f>.01;surf.position.y=lvl;surf.scale.set(r*.98,r*.98,1);
+  liq.visible=f>.01;
+  tip.set(0,h/2/(o.bs||.72)*(o.bs||.72),0);tip.applyEuler(bot.rotation).add(bot.position);
+  const pouring=a>.9&&u>1.15&&u<4.65;stream.visible=pouring;
+  if(pouring){const end=new THREE.Vector3(0,lvl,0);dir.subVectors(end,tip);const L=dir.length();stream.position.copy(tip).addScaledVector(dir,.5);stream.scale.set(.028,L,.028);stream.quaternion.setFromUnitVectors(up,dir.normalize())}
+ });
+ return rig};
+
 /* étapes */
 const ST=[];const SP=14;
 const station=(i,build)=>{const g=new THREE.Group();g.position.set(0,-i*SP,0);
@@ -210,7 +261,7 @@ const station=(i,build)=>{const g=new THREE.Group();g.position.set(0,-i*SP,0);
 
 /* lumières */
 scene.add(new THREE.HemisphereLight(0xffe7c0,0x1a0f05,.35));
-const key=new THREE.DirectionalLight(0xffe2b0,2.4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=key.shadow.camera.bottom=-5;key.shadow.camera.right=key.shadow.camera.top=5;key.shadow.bias=-.0004;key.shadow.radius=6;scene.add(key,key.target);
+const key=new THREE.DirectionalLight(0xffe2b0,2.4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=key.shadow.camera.bottom=-5;key.shadow.camera.right=key.shadow.camera.top=5;key.shadow.bias=-.0004;key.shadow.radius=6;scene.add(key,key.target);
 const rimL=new THREE.PointLight(0xffb060,30,20,1.6);scene.add(rimL);
 const fill=new THREE.PointLight(0xfff0d8,12,18,1.8);scene.add(fill);
 
@@ -257,7 +308,6 @@ station(2,(s)=>{
  let t=0;every(dt=>{t+=dt;const c=(t%4.5)/4.5,u=c<.35?0:c<.5?(c-.35)/.15:c<.8?1:1-(c-.8)/.2,e=u*u*(3-2*u);lidG.position.set(-e*.3,e*.9,0);lidG.rotation.z=e*.3});
  // toasts saumon
  [[-.2,.6],[.15,.75]].forEach(([x,z])=>{s.add(mesh(new RoundedBoxGeometry(.5,.1,.3,2,.03),M.bread,x,.19,z));const sl=mesh(new THREE.TorusGeometry(.12,.05,10,20,Math.PI*1.4),M.salmon,x,.27,z);sl.rotation.x=-Math.PI/2;s.add(sl);[0,1,2].forEach(k=>s.add(mesh(new THREE.SphereGeometry(.025,8,8),col(0xc21f1f,.2),x+.12+k*.04,.29,z-.05)))});
- const f=flute(.7);f.position.set(-2.6,0,.9);f.scale.setScalar(.95);s.add(f);
 });
 
 /* 3 : entrée */
@@ -278,7 +328,6 @@ station(3,(s)=>{
  const rose=new THREE.Group();rose.position.set(.75,.14,.15);s.add(rose);for(let i=0;i<9;i++){const p=mesh(new THREE.TorusGeometry(.12+i*.035,.035,8,24,Math.PI*1.3),M.salmon);p.rotation.set(-Math.PI/2+.5,0,i*1.7);p.position.y=.05+i*.012;p.scale.set(1,1,.6+i*.08);rose.add(p)}
  every(dt=>rose.rotation.y+=dt*.3);
  const lemonW=new THREE.Group();lemonW.position.set(1.35,.12,-.1);s.add(lemonW);const lw=mesh(new THREE.CylinderGeometry(.22,.22,.12,32,1,false,0,Math.PI),M.lemon);lw.rotation.z=Math.PI/2;lemonW.add(lw);
- const w=wineGlass(M.white,M.glass,.35);w.position.set(2.7,0,-.9);s.add(w);
 });
 
 /* 4 : trou normand */
@@ -296,7 +345,6 @@ station(4,(s)=>{
  const stem=mesh(new THREE.CylinderGeometry(.02,.03,.28,8),col(0x5a3a18,.8),-1.9,.9,.4);stem.rotation.z=.2;s.add(stem);s.add(leaf(-1.78,.95,.4,0));
  const half=lathe([[0,0],[.25,0],[.45,.1],[.5,.32],[.45,.55],[.3,.68],[0,.66]],col(0xb8161f,.3,{clearcoat:1}),48,);half.scale.set(1,1,1);
  // shot calva
- const shot=new THREE.Group();shot.position.set(1.7,0,.5);s.add(shot);shot.add(lathe([[0,0],[.25,0],[.27,.02],[.3,.9],[.29,.9]],M.glass,40));shot.add(lathe([[0,.06],[.24,.06],[.27,.55],[0,.55]],M.calva,40));shot.add(contact(.4));
  s.add(contact(1.1));
 });
 
@@ -317,7 +365,6 @@ station(5,(s)=>{
  const l1=langou(.3,-.2,.4),l2=langou(-.3,.4,2.6),l3=langou(.6,.6,-1);tray.add(l1,l2,l3);
  let t=0;every(dt=>{t+=dt;l1.rotation.z=Math.sin(t*1.5)*.04;l2.rotation.z=Math.sin(t*1.3+1)*.04});
  const lemonH=(x,z)=>{const g=new THREE.Group();const o=mesh(new THREE.SphereGeometry(.25,24,16,0,Math.PI*2,0,Math.PI/2),M.lemon);g.add(o);const f=mesh(new THREE.CircleGeometry(.24,24),M.lemonIn);f.rotation.x=Math.PI/2;g.add(f);g.rotation.x=Math.PI*.85;g.position.set(x,1.45,z);return g};tray.add(lemonH(1.5,.9),lemonH(-1.6,-.9));
- const w=wineGlass(M.white,col(0x2f7a3a,.1,{transmission:.6,thickness:.3}),.4);w.position.set(-3.0,0,1.0);s.add(w);s.add(contact(2.2));
 });
 
 /* 6 : fromages */
@@ -337,11 +384,6 @@ station(6,(s)=>{
  s.add(grapes(.9,1.3,0x4a1d52),grapes(1.5,1.0,0xb7cf5e));
  [[-.6,1.0],[-.3,1.2],[-.9,1.25]].forEach(([x,z])=>s.add(mesh(lumpy(new THREE.SphereGeometry(.16,16,12),.15,14),col(0xa8743a,.7),x,.3,z)));
  // bouteille et verre
- const bot=new THREE.Group();bot.position.set(2.6,0,-1.2);s.add(bot);
- bot.add(lathe([[0,0],[.42,0],[.44,.05],[.44,1.9],[.38,2.2],[.2,2.5],[.15,2.7],[.15,3.2],[.17,3.25],[0,3.25]],M.bottleG,48));
- bot.add(lathe([[.152,2.85],[.165,2.86],[.165,3.27],[0,3.28]],col(0x6a1022,.4,{metalness:.6}),32));
- const lab=mesh(new THREE.CylinderGeometry(.445,.445,.9,48,1,true,-Math.PI*.4,Math.PI*.8),new THREE.MeshStandardMaterial({map:labelTex('Bordeaux','1998'),roughness:.7}),0,1.0,0);bot.add(lab);bot.add(contact(.7));
- const w=wineGlass(M.red,M.glass,.38);w.position.set(2.7,0,.7);s.add(w);
 });
 
 /* 7 : dessert */
@@ -360,7 +402,6 @@ station(7,(s)=>{
  const cake=new THREE.Group();cake.position.set(1.85,.1,1.0);cake.rotation.y=-.6;s.add(cake);[[0xc98a4e,.12],[0xf2c4cf,.22],[0xfff4e6,.16],[0xc3e3a0,.2],[0xfff4e6,.1]].reduce((y,[c,h])=>{cake.add(mesh(new RoundedBoxGeometry(.8,h,.55,2,.02),col(c,.7),0,y+h/2,0));return y+h},0);
  cake.add(mesh(new THREE.SphereGeometry(.1,16,12),col(0xd7192b,.2,{clearcoat:1}),-.15,.9,0),mesh(new THREE.SphereGeometry(.09,16,12),col(0x7fb045,.4),.12,.88,.05));
  [[-1.6,.9],[-1.9,.3],[1.2,-1.3]].forEach(([x,z])=>{for(let i=0;i<5;i++)s.add(mesh(new THREE.SphereGeometry(.07,14,10),col(0xd3122b,.15,{clearcoat:1,transmission:.3,thickness:.2}),x+R(-.15,.15),.2,z+R(-.15,.15)))});
- const f=flute(.75);f.position.set(-2.9,0,-.9);s.add(f);
 });
 
 /* 8 : douceurs */
@@ -386,7 +427,6 @@ station(8,(s)=>{
  // bonbons
  const candy=(x,z,c)=>{const g=new THREE.Group();const m=col(c,.15,{clearcoat:1,transmission:.3,thickness:.2});const b=mesh(new THREE.SphereGeometry(.16,20,14),m);b.scale.set(1.3,.9,.9);g.add(b);[-1,1].forEach(sd=>{const w=mesh(new THREE.ConeGeometry(.13,.22,10),m,sd*.3,0,0);w.rotation.z=sd*Math.PI/2;g.add(w)});g.position.set(x,.16,z);g.rotation.y=R(0,3);return g};
  [[-.3,1.6,0xe2263b],[1.6,1.3,0x2f7de0],[2.5,.6,0xf2b51c],[-2.7,1.0,0x7bc043],[2.6,-.9,0xe2263b]].forEach(([x,z,c])=>s.add(candy(x,z,c)));
- const dg=new THREE.Group();dg.position.set(2.6,0,-1.3);s.add(dg);dg.add(lathe([[0,0],[.22,0],[.24,.02],[.26,.7],[.25,.7]],M.glass,40));dg.add(lathe([[0,.05],[.21,.05],[.235,.45],[0,.45]],M.calva,40));
 });
 
 /* 9 : bonne année */
@@ -399,6 +439,19 @@ station(9,(s,g)=>{
  const f1=flute(.6),f2=flute(.6);f1.position.set(-1.5,0,.6);f2.position.set(1.5,0,.6);f1.rotation.z=.08;f2.rotation.z=-.08;s.add(f1,f2);
  let t=0;every(dt=>{t+=dt;const c=(t%4)/4;if(c<.6){cork.position.set(0,3.45,0);cork.rotation.set(0,0,0)}else{const u=(c-.6)/.4;cork.position.set(u*1.2,3.45+u*4-u*u*3,u*.4);cork.rotation.z=-u*8;if(c>.6&&c<.61)burst(new THREE.Vector3(0,3.6,0).add(g.position),.4,50)}});
 });
+
+
+/* verres qui se remplissent */
+const champ=M.champ,gold=new THREE.MeshPhysicalMaterial({color:0xf2c75a,roughness:.05,transmission:.6,thickness:.6,ior:1.33,attenuationColor:new THREE.Color(0xd08a14),attenuationDistance:.4});
+const ries=new THREE.MeshPhysicalMaterial({color:0xf3e7a0,roughness:.05,transmission:.75,thickness:.6,ior:1.33,attenuationColor:new THREE.Color(0xd8c45a),attenuationDistance:.6});
+const brown=new THREE.MeshPhysicalMaterial({color:0xb8641e,roughness:.05,transmission:.55,thickness:.6,ior:1.33,attenuationColor:new THREE.Color(0x7a3a08),attenuationDistance:.3});
+pourRig(ST[2].g,{glass:'flute',bottle:'champ',liq:champ,label:'Champagne',sub:'Reims',lbg:'#141008',lfg:'#f0cd7a'});
+pourRig(ST[3].g,{glass:'wine',bottle:'moel',liq:gold,label:'Jurançon',sub:'moelleux'});
+pourRig(ST[4].g,{glass:'shot',bottle:'calva',liq:M.calva,label:'Calvados',sub:"Pays d'Auge",bs:.8,at:[-1.7,0,2.1]});
+pourRig(ST[5].g,{glass:'wine',bottle:'alsace',liq:ries,label:'Riesling',sub:'Alsace',lbg:'#f4efe2',lfg:'#1f4a22',at:[-2.1,0,2.5]});
+pourRig(ST[6].g,{glass:'wine',bottle:'bord',liq:M.red,label:'Bordeaux',sub:'1998'});
+pourRig(ST[7].g,{glass:'flute',bottle:'champ',liq:champ,label:'Champagne',sub:'demi-sec',lbg:'#141008',lfg:'#f0cd7a'});
+pourRig(ST[8].g,{glass:'snifter',bottle:'armag',liq:brown,label:'Armagnac',sub:"hors d'âge",bs:.85});
 
 /* confettis */
 const CN=240,conf=new THREE.InstancedMesh(new THREE.PlaneGeometry(.06,.11),new THREE.MeshStandardMaterial({color:0xffffff,metalness:.9,roughness:.3,side:THREE.DoubleSide}),CN),cd=[],tmp=new THREE.Object3D();
@@ -413,13 +466,27 @@ const burst=(pos,size=1,n=120,color)=>{const geo=new THREE.BufferGeometry(),p=ne
  const m=new THREE.PointsMaterial({size:.16*Math.max(.6,size),map:fwTex,color:color||[0xffe08a,0xfff4d0,0xff9f5a,0xff6f8a,0x9fd8ff][Math.floor(R(0,5))],blending:THREE.AdditiveBlending,transparent:true,depthWrite:false});const pts=new THREE.Points(geo,m);pts.frustumCulled=false;scene.add(pts);FW.push({pts,v,l:1})};
 const randomBurst=(big=false)=>{const c=camera.position;burst(new THREE.Vector3(c.x+R(-4,4),c.y+R(.5,3.5),R(-6,-3)),big?1.4:R(.8,1.2),big?220:140)};
 
+
+/* bougies et éclats dorés */
+const candle=(g,x,z,h)=>{const c=new THREE.Group();c.position.set(x,0,z);g.add(c);
+ c.add(lathe([[0,0],[.28,0],[.3,.04],[.12,.1],[.07,.3],[.1,.36],[.13,.4],[0,.4]],M.gold,32));
+ c.add(mesh(new THREE.CylinderGeometry(.09,.09,h,24),col(0xfbf3e2,.6,{sheen:.3}),0,.4+h/2,0));
+ const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:flameTex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));fl.center.set(.5,.05);fl.position.y=.4+h;c.add(fl);
+ const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:.5}));gl.scale.set(1.4,1.4,1);gl.position.y=.55+h;c.add(gl);
+ const p=R(0,6);every(()=>{const t=performance.now()/1000;const k=1+.12*Math.sin(t*13+p)+.08*Math.sin(t*29+p);fl.scale.set(.13*k,.34*k,1);gl.material.opacity=.4+.1*Math.sin(t*9+p)})};
+ST.forEach((s,i)=>{if(i===0||i===9)return;candle(s.g,3.3,-1.6,1.1);candle(s.g,2.7,-2.4,.7)});
+const spark=(g)=>{const n=40,geo=new THREE.BufferGeometry(),p=new Float32Array(n*3),ph=[];for(let i=0;i<n;i++){const a=R(0,6.28),r=R(1.5,3.8);p.set([Math.cos(a)*r,R(.3,3.5),Math.sin(a)*r],i*3);ph.push(R(0,6))}geo.setAttribute('position',new THREE.BufferAttribute(p,3));
+ const m=new THREE.PointsMaterial({size:.07,map:fwTex,color:0xffe7a0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending});const pts=new THREE.Points(geo,m);g.add(pts);
+ every(dt=>{pts.rotation.y+=dt*.05;m.opacity=.6+.4*Math.sin(performance.now()/400)})};
+ST.forEach(s=>spark(s.g));
+
 /* 2026 en 3D */
 new FontLoader().load('vendor/gentilis_bold.typeface.json',f=>{font=f;const m=textMesh('2026',1.15);heroStage.userData.text(m);const m2=textMesh('2027',.9);m2.position.set(0,3.7,-1.8);ST[9].g.add(m2);every(dt=>{m.rotation.y=Math.sin(performance.now()/1600)*.25;m2.rotation.y=Math.sin(performance.now()/1500)*.3})});
 
 /* intensité des reflets */
 scene.traverse(o=>{if(!o.material||!o.material.isMeshStandardMaterial)return;const m=o.material;if(m===M.table)return;if(m.transmission>0)m.envMapIntensity=Math.min(m.envMapIntensity,1);else if(m.metalness>.5)m.envMapIntensity=.9;else m.envMapIntensity=.45});
 /* post-traitement */
-const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(innerWidth,innerHeight,{type:THREE.HalfFloatType,samples:4}));composer.addPass(new RenderPass(scene,camera));
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.38,.4,.9);if(!location.search.includes('nobloom'))composer.addPass(bloom);composer.addPass(new OutputPass());
 const size=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);camera.aspect=w/h;
  const wide=w>=900;camera.fov=wide?34:(w/h<.6?52:42);
