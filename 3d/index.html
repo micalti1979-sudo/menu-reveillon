@@ -272,7 +272,7 @@ const heroStage=station(0,(s,g)=>{
  const L=flute(.72),Rf=flute(.72);L.position.set(-.55,0,0);Rf.position.set(.55,0,0);s.add(L,Rf);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));sp.scale.set(1.6,1.6,1);sp.position.set(0,2.2,0);s.add(sp);
  let t=0;every(dt=>{t+=dt;const c=(t%3.6)/3.6;const k=c<.35?Math.sin(c/.35*Math.PI/2):c<.45?1:Math.cos((c-.45)/.55*Math.PI/2);const a=.2-k*.29;L.rotation.z=-a;Rf.rotation.z=a;L.position.x=-.62+k*.2;Rf.position.x=.62-k*.2;sp.material.opacity=c>.33&&c<.5?1-Math.abs(c-.41)/.09:0;if(c>.34&&c<.345)burst(new THREE.Vector3(0,2.3,0).add(g.position),.5,40)});
- s.userData.text=(m)=>{m.position.set(0,1.4,-1.8);g.add(m)};
+ s.userData.text=(m)=>{m.position.set(0,3.5,-1.2);g.add(m)};
  // ruban doré
  const curve=new THREE.CatmullRomCurve3([[-3,.1,1],[-2,.6,-.5],[-.8,.15,.8],[.5,.5,-.6],[1.8,.12,.6],[3,.4,-.3]].map(p=>new THREE.Vector3(...p)));const rib=mesh(new THREE.TubeGeometry(curve,120,.035,8,false),M.gold);rib.scale.set(1,1,1);g.add(rib);
 });
