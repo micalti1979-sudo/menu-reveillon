@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu du réveillon 2026</title>
+<meta name="claude:search" content="Menu animé du réveillon du Nouvel An 2026, noir et or, avec flûtes de champagne qui trinquent, feux d'artifice et une illustration animée pour chaque plat. On fait défiler l'apéritif, l'entrée, le trou normand, le plateau de fruits de mer, les fromages, l'omelette norvégienne flambée et les petites douceurs, avec un compte à rebours jusqu'à minuit et une musique au choix : valse du Beau Danube bleu, disco années 70 ou Auld Lang Syne en jazz, et un Bon appétit animé. Trois mini-jeux en bas de page : attraper les bouchons, un memory des plats et arrêter l'aiguille pile à minuit. Ressemble à une carte de menu de fête ou une invitation de soirée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0906;--bg2:#17110a;--ink:#f6ead0;--mute:#cdb98f;--gold:#e7bf5a;--gold2:#fff0b3;--gold3:#9a6c17;--beat:0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:radial-gradient(1200px 700px at 80% -10%,#3a260b 0,transparent 60%),radial-gradient(900px 600px at 0% 40%,#2a1a07 0,transparent 60%),var(--bg);color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,header,footer,nav{position:relative;z-index:1}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.goldtxt{background:linear-gradient(100deg,var(--gold3) 0%,var(--gold) 25%,var(--gold2) 45%,var(--gold) 60%,var(--gold3) 85%,var(--gold) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+
+/* hero */
+.hero{min-height:min(100svh,900px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:2vw;border-bottom:1px solid #e7bf5a33}
+.hero h1{margin:0;line-height:.9;font-size:clamp(96px,16vw,200px)}
+.hero .sub{font-size:clamp(34px,5vw,60px);line-height:1.05;margin:.1em 0 0;color:var(--ink)}
+.year{display:flex;align-items:center;gap:16px;margin:.3em 0 .4em;font:700 clamp(44px,6vw,72px)/1 "Cormorant Garamond",serif;letter-spacing:.04em}
+.year::before,.year::after{content:"";flex:1;max-width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.year::after{background:linear-gradient(-90deg,transparent,var(--gold))}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 22px}
+.count div{min-width:74px;padding:8px 10px;border:1px solid #e7bf5a66;border-radius:12px;background:#0006;text-align:center}
+.count b{display:block;font-size:34px;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums}
+.count span{font-size:15px;color:var(--mute)}
+.countlbl{font-size:19px;color:var(--mute);margin:0}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+button{font:600 18px/1 "Cormorant Garamond",serif;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--gold);cursor:pointer;color:#221603;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#b88a2c)}
+button.ghost{background:#0008;color:var(--gold2)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.heroart svg{width:100%;height:auto;max-height:78svh;display:block;overflow:visible}
+
+nav{position:sticky;top:0;z-index:5;background:#0c0906e6;border-bottom:1px solid #e7bf5a33}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--gold2);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:17px}
+nav a:hover{background:#e7bf5a22}
+
+/* courses */
+.course{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center;max-width:1240px;margin:0 auto}
+.course.rev .art{order:2}
+.course+.course{margin-top:clamp(36px,6vw,90px)}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.ribbon{display:inline-block;position:relative;padding:.12em 1.2em .22em;font-size:clamp(40px,5.4vw,62px);line-height:1.1;color:#2a1904;background:linear-gradient(180deg,#fff3c0,#e9c05c 45%,#b9862a 100%);clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);margin:0 0 18px;text-shadow:0 1px 0 #fff6}
+ul{list-style:none;margin:0;padding:0}
+li{position:relative;padding-left:32px;margin:0 0 10px;font-size:clamp(19px,2vw,23px);line-height:1.35}
+li::before{content:"✦";position:absolute;left:0;top:.05em;color:var(--gold);animation:tw 2.4s ease-in-out infinite;animation-delay:calc(var(--i,0)*.3s)}
+@keyframes tw{50%{opacity:.35;transform:scale(.7)}}
+.pair{display:block;color:var(--mute);font-style:italic;font-size:.85em}
+
+footer{text-align:center;border-top:1px solid #e7bf5a33}
+footer h2{margin:0;font-size:clamp(64px,11vw,140px);line-height:1}
+footer p{margin:.4em auto 1.2em;max-width:36em;color:var(--mute);font-size:20px}
+footer .btns{justify-content:center}
+.small{font-size:15px;color:#a99467;margin-top:28px}
+
+#player{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:10;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:999px;background:#120c05ee;border:1px solid #e7bf5a77;box-shadow:0 10px 30px #000a}
+#player .eq{display:flex;gap:3px;align-items:flex-end;height:22px}
+#player .eq i{width:4px;background:var(--gold);border-radius:2px;height:4px;transition:height .12s}
+#player.on .eq i{animation:eq .6s ease-in-out infinite alternate}
+#player.on .eq i:nth-child(2){animation-delay:.15s}#player.on .eq i:nth-child(3){animation-delay:.3s}#player.on .eq i:nth-child(4){animation-delay:.45s}
+@keyframes eq{from{height:4px}to{height:22px}}
+#player select{font:600 16px "Cormorant Garamond",serif;color:var(--gold2);background:#0000;border:0;min-height:44px;max-width:300px;cursor:pointer}
+#player select option{background:#120c05;color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#player button{min-height:44px;padding:10px 18px;font-size:17px}
+
+/* svg animation helpers */
+.bub,.spk,.bob,.sway,.swayb,.rock,.lid,.flame,.drop,.wave,.hop,.clinkL,.clinkR,.burst{transform-box:fill-box}
+.bub{animation:rise 2.6s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(var(--h,-90px));opacity:0}}
+.spk{transform-origin:center;animation:tw 1.8s ease-in-out infinite}
+.bob{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.sway{transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite}
+.swayb{transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.rock{transform-origin:50% 100%;animation:rock 4s ease-in-out infinite}
+@keyframes rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.lid{animation:lid 4.5s ease-in-out infinite}
+@keyframes lid{0%,35%,100%{transform:translate(0,0) rotate(0)}55%,80%{transform:translate(-14px,-38px) rotate(-12deg)}}
+.flame{transform-origin:50% 100%;animation:flame .5s ease-in-out infinite alternate}
+@keyframes flame{from{transform:scale(1,1) skewX(-3deg)}to{transform:scale(.88,1.18) skewX(4deg)}}
+.steam{stroke-dasharray:6 10;animation:steam 2.2s linear infinite}
+@keyframes steam{from{stroke-dashoffset:0;opacity:.8}to{stroke-dashoffset:-48;opacity:.2}}
+.pour{stroke-dasharray:10 6;animation:pour .5s linear infinite}
+@keyframes pour{to{stroke-dashoffset:-16}}
+.drop{animation:drop 2.4s ease-in infinite}
+@keyframes drop{0%,30%{transform:translateY(0) scale(.2);opacity:0}40%{transform:translateY(0) scale(1);opacity:1}85%{transform:translateY(62px);opacity:1}100%{transform:translateY(62px);opacity:0}}
+.wave{animation:wave 3s ease-in-out infinite alternate}
+@keyframes wave{to{transform:translateX(-24px)}}
+.hop{animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0)}75%{transform:translateY(-12px)}}
+.clinkL{transform-origin:50% 100%;animation:clinkL 3.2s ease-in-out infinite}
+.clinkR{transform-origin:50% 100%;animation:clinkR 3.2s ease-in-out infinite}
+@keyframes clinkL{0%,100%{transform:rotate(-10deg)}40%,48%{transform:rotate(10deg)}}
+@keyframes clinkR{0%,100%{transform:rotate(10deg)}40%,48%{transform:rotate(-10deg)}}
+.burst{transform-origin:center;animation:burst 3.2s ease-out infinite}
+@keyframes burst{0%,40%{transform:scale(.1);opacity:0}44%{opacity:1}70%,100%{transform:scale(1.4);opacity:0}}
+.stream{animation:stream 3.4s linear infinite}
+@keyframes stream{to{transform:translateX(-50%)}}
+.pulse{transform-origin:center;transform:scale(calc(1 + var(--beat)*.06))}
+
+/* v2 : visuels */
+#bokeh{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffd97a88 0,#ffd97a22 45%,transparent 70%);animation:float var(--d,14s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes float{0%{transform:translate(0,0) scale(.8);opacity:.25}50%{opacity:.85}100%{transform:translate(var(--x,30px),var(--y,-80px)) scale(1.15);opacity:.35}}
+.heroart{position:relative}
+.rays{position:absolute;left:50%;top:32%;width:120%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,#ffe39a2e 0 6deg,transparent 6deg 18deg);animation:spin 40s linear infinite;pointer-events:none;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%)}
+@keyframes spin{to{rotate:360deg}}
+.heroart svg{position:relative}
+.ribbon{overflow:hidden}
+.ribbon::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fffbe8cc 50%,transparent 65%);transform:translateX(-120%);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.art{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.art svg{transition:transform .25s}
+.art:active svg{transform:scale(.97)}
+.hint{font-size:15px;color:var(--mute);text-align:center;margin:6px 0 0}
+.flow{stroke-dasharray:40 18;animation:flow 3s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-116}}
+.splash{animation:splash 3.2s ease-out infinite}
+@keyframes splash{0%,42%{transform:translate(0,0);opacity:0}46%{opacity:1}75%,100%{transform:translate(var(--sx),var(--sy));opacity:0}}
+.title-in{display:inline-block;animation:drop-in 1.2s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop-in{from{transform:translateY(-40px) scale(.8);opacity:0}}
+
+.bap{text-align:center;overflow:hidden;border-bottom:1px solid #e7bf5a33;position:relative;z-index:1}
+.bap h2{margin:0;font-size:clamp(58px,12vw,150px);line-height:1.1;white-space:nowrap}
+.bap h2 span{display:inline-block;animation:wavel 2.4s ease-in-out infinite;animation-delay:calc(var(--k)*.08s)}
+@keyframes wavel{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-.18em) rotate(-4deg)}}
+.bap .cut{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,40px);margin-top:4px}
+.bap svg{width:clamp(40px,6vw,64px);height:auto;overflow:visible}
+.bap .fork{transform-origin:50% 90%;animation:clinkR 2.4s ease-in-out infinite}.bap .knife{transform-origin:50% 90%;animation:clinkL 2.4s ease-in-out infinite}
+.cloche{animation:lid 3.6s ease-in-out infinite}
+/* jeux */
+.games{border-top:1px solid #e7bf5a33;position:relative;z-index:1}
+.games h2{margin:0;text-align:center;font-size:clamp(52px,8vw,96px);line-height:1}
+.games .lead{text-align:center;color:var(--mute);margin:.2em 0 1em}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 18px}
+.tabs button{background:#0008;color:var(--gold2)}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#b88a2c);color:#221603}
+.stage{max-width:760px;margin:0 auto;border:1px solid #e7bf5a66;border-radius:22px;background:radial-gradient(600px 300px at 50% 0,#3a260b,#100b06 70%);padding:16px;position:relative}
+.game[hidden]{display:none}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:19px;color:var(--gold2);margin-bottom:10px}
+.hud b{font-variant-numeric:tabular-nums}
+#g1c{width:100%;height:min(62svh,460px);display:block;border-radius:14px;touch-action:none;background:#0a0704}
+.over{position:absolute;inset:16px;display:grid;place-content:center;text-align:center;gap:12px;background:#0b0805d9;border-radius:14px;padding:16px}
+.over[hidden]{display:none}
+.over h3{margin:0;font:400 clamp(38px,6vw,56px)/1 "Great Vibes",cursive;color:var(--gold2)}
+.over p{margin:0;color:var(--ink);font-size:19px}
+.over button{justify-self:center}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.card{aspect-ratio:3/4;perspective:700px;padding:0;border:0;background:none;min-height:0;border-radius:12px}
+.card .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.up .in,.card.ok .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.card .b{background:repeating-linear-gradient(45deg,#2a1b07 0 8px,#1a1105 8px 16px);border:2px solid var(--gold);color:var(--gold);font:400 clamp(26px,5vw,40px) "Great Vibes",cursive}
+.card .f{transform:rotateY(180deg);background:radial-gradient(circle at 50% 35%,#3d2a0e,#120c05);border:2px solid var(--gold2)}
+.card .f svg{width:78%;height:78%}
+.card.ok .f{box-shadow:0 0 0 3px #fff3c4 inset;animation:win .6s}
+@keyframes win{50%{transform:rotateY(180deg) scale(1.08)}}
+#clock{width:min(100%,380px);display:block;margin:0 auto;cursor:pointer;touch-action:manipulation}
+.res{text-align:center;min-height:2.4em;font-size:21px;color:var(--gold2);margin:8px 0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:560px){.grid{gap:7px}.stage{padding:10px;border-radius:16px}.over{inset:10px}}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:36px}
+ .hero .heroart{order:-1;max-width:420px;margin:0 auto;width:100%}
+ .year,.count,.btns{justify-content:center}
+ .course,.course.rev{grid-template-columns:1fr}
+ .course.rev .art{order:0}
+ .art{max-width:560px;margin:0 auto;width:100%}
+ .txt{text-align:left}
+ #player select{max-width:44vw}
+}
+</style>
+</head>
+<body>
+<div id="bokeh" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c0"/><stop offset=".5" stop-color="#e2b54e"/><stop offset="1" stop-color="#8a6416"/></linearGradient>
+  <linearGradient id="goldh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6416"/><stop offset=".45" stop-color="#fff0b3"/><stop offset="1" stop-color="#b8862a"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+  <linearGradient id="champ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#d9a73a"/></linearGradient>
+  <linearGradient id="whitew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6eeb8"/><stop offset="1" stop-color="#cdb45a"/></linearGradient>
+  <linearGradient id="redw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3142c"/><stop offset="1" stop-color="#3d0410"/></linearGradient>
+  <linearGradient id="calva" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b24a"/><stop offset="1" stop-color="#8f4a10"/></linearGradient>
+  <linearGradient id="slate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3f"/><stop offset="1" stop-color="#141416"/></linearGradient>
+  <radialGradient id="plate" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#3b352e"/><stop offset="1" stop-color="#0e0c0a"/></radialGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6166"/><stop offset=".4" stop-color="#e9eef2"/><stop offset=".7" stop-color="#9aa1a8"/><stop offset="1" stop-color="#4a4e53"/></linearGradient>
+  <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#a9cadf"/></linearGradient>
+  <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d2c4"/><stop offset="1" stop-color="#6f6a60"/></linearGradient>
+  <radialGradient id="oyster" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="#f7f2e6"/><stop offset=".6" stop-color="#c9bfa8"/><stop offset="1" stop-color="#8d846f"/></radialGradient>
+  <linearGradient id="prawn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb37a"/><stop offset="1" stop-color="#d9481f"/></linearGradient>
+  <linearGradient id="foie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c9a6"/><stop offset="1" stop-color="#d99a72"/></linearGradient>
+  <linearGradient id="bread" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b465"/><stop offset="1" stop-color="#a8682b"/></linearGradient>
+  <linearGradient id="meringue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8692a"/><stop offset=".35" stop-color="#f0c48a"/><stop offset="1" stop-color="#fff8ec"/></linearGradient>
+  <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3d7bff" stop-opacity=".8"/><stop offset=".25" stop-color="#ffe680"/><stop offset=".7" stop-color="#ff8a1f"/><stop offset="1" stop-color="#e2361a" stop-opacity=".1"/></linearGradient>
+  <linearGradient id="cheese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe08a"/><stop offset="1" stop-color="#e3b043"/></linearGradient>
+  <linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#111"/><stop offset=".45" stop-color="#3a3632"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+  <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1f12"/><stop offset=".4" stop-color="#2e5a36"/><stop offset="1" stop-color="#07130a"/></linearGradient>
+  <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd97a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd97a" stop-opacity="0"/></radialGradient>
+ </defs>
+</svg>
+
+<header class="band hero">
+ <div class="wrap" style="width:100%">
+  <h1 class="script"><span class="title-in goldtxt">Menu</span></h1>
+  <p class="sub script">Réveillon du Nouvel An</p>
+  <div class="year goldtxt">2026</div>
+  <p class="countlbl" id="countlbl">Minuit sonne dans</p>
+  <div class="count" id="count" aria-live="polite">
+   <div><b id="cd">–</b><span>jours</span></div><div><b id="ch">–</b><span>heures</span></div><div><b id="cm">–</b><span>minutes</span></div><div><b id="cs">–</b><span>secondes</span></div>
+  </div>
+  <div class="btns">
+   <button id="go">Ouvrir le menu en musique</button>
+   <button id="boom" class="ghost">Feu d'artifice</button>
+   <button id="fs" class="ghost" hidden>Plein écran</button>
+  </div>
+ </div>
+ <div class="heroart"><div class="rays"></div><div id="heroart" aria-label="Deux flûtes de champagne qui trinquent sous les feux d'artifice" role="img"></div><p class="hint">Touche les illustrations pour faire pétiller !</p></div>
+</header>
+
+<nav aria-label="Plats"><div class="scroll">
+ <a href="#bap">Bon appétit</a><a href="#aperitif">Apéritif</a><a href="#entree">Entrée</a><a href="#trou">Trou normand</a><a href="#plat">Plat</a><a href="#fromage">Fromage</a><a href="#dessert">Dessert</a><a href="#douceurs">Douceurs</a><a href="#jeux">Jeux</a>
+</div></nav>
+
+<section class="band bap" id="bap" aria-label="Bon appétit !">
+ <h2 class="script" aria-hidden="true"><span class="goldtxt" style="--k:0">B</span><span class="goldtxt" style="--k:1">o</span><span class="goldtxt" style="--k:2">n</span><span class="goldtxt" style="--k:3">&nbsp;</span><span class="goldtxt" style="--k:4">a</span><span class="goldtxt" style="--k:5">p</span><span class="goldtxt" style="--k:6">p</span><span class="goldtxt" style="--k:7">é</span><span class="goldtxt" style="--k:8">t</span><span class="goldtxt" style="--k:9">i</span><span class="goldtxt" style="--k:10">t</span><span class="goldtxt" style="--k:11">&nbsp;</span><span class="goldtxt" style="--k:12">!</span></h2>
+ <div class="cut" aria-hidden="true">
+  <svg class="fork" viewBox="0 0 40 140"><path d="M8 4v34c0 8 6 12 9 14v80a3 3 0 0 0 6 0V52c3-2 9-6 9-14V4h-3v30h-4V4h-3v30h-4V4h-3v30h-4V4z" fill="url(#gold)"/></svg>
+  <svg viewBox="0 0 160 110" style="width:clamp(150px,26vw,260px)"><ellipse cx="80" cy="100" rx="78" ry="8" fill="url(#goldh)"/><g class="cloche"><path d="M8 96C8 40 152 40 152 96Z" fill="url(#silver)"/><path d="M28 80C30 60 52 50 70 48" stroke="#fff" stroke-opacity=".7" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="80" cy="40" r="8" fill="url(#gold)"/></g><path class="spk" style="animation-delay:0s" d="M40 64Q40 70 46 70Q40 70 40 76Q40 70 34 70Q40 70 40 64Z" fill="#fff4c4"/><path class="spk" style="animation-delay:0.5s" d="M80 56Q80 62 86 62Q80 62 80 68Q80 62 74 62Q80 62 80 56Z" fill="#fff4c4"/><path class="spk" style="animation-delay:1s" d="M118 66Q118 72 124 72Q118 72 118 78Q118 72 112 72Q118 72 118 66Z" fill="#fff4c4"/><path class="spk" style="animation-delay:1.4s" d="M60 78Q60 84 66 84Q60 84 60 90Q60 84 54 84Q60 84 60 78Z" fill="#fff4c4"/><path class="spk" style="animation-delay:0.8s" d="M102 80Q102 86 108 86Q102 86 102 92Q102 86 96 86Q102 86 102 80Z" fill="#fff4c4"/></svg>
+  <svg class="knife" viewBox="0 0 40 140"><path d="M16 4c10 4 14 20 14 50v10h-6v68a3 3 0 0 1-6 0V4z" fill="url(#gold)"/></svg>
+ </div>
+ <div class="btns" style="justify-content:center;margin-top:10px"><button id="bapb" class="ghost">Sonner la cloche du repas</button></div>
+</section>
+<main class="band">
+ <section class="course" id="aperitif">
+  <div class="art" data-art="aperitif" role="img" aria-label="Verrines aux crevettes, toast au saumon et pain surprise dont le chapeau se soulève"></div>
+  <div class="txt"><h2 class="ribbon script">Apéritif</h2><ul>
+   <li style="--i:0">Verine made in Mouty et tata Chrystel</li>
+   <li style="--i:1">Petits fours made in tonton qui pique</li>
+   <li style="--i:2">Pain surprise de la mer</li>
+   <li style="--i:3">Pain surprise de la campagne</li>
+   <li style="--i:4">Champagne rémois pour faire couler</li></ul></div>
+ </section>
+
+ <section class="course rev" id="entree">
+  <div class="art" data-art="entree" role="img" aria-label="Assiette de foie gras sur brioche avec figues et framboises, rose de saumon fumé et verre de blanc"></div>
+  <div class="txt"><h2 class="ribbon script">Entrée</h2><ul>
+   <li style="--i:0">Foie gras du sud-ouest accompagné d'un petit moelleux qui passe bien</li>
+   <li style="--i:1">Saumon fumée dégustation avec son p'tit blanc</li></ul></div>
+ </section>
+
+ <section class="course" id="trou">
+  <div class="art" data-art="trou" role="img" aria-label="Coupe de sorbet à la pomme arrosée de calvados qui tombe goutte à goutte, à côté d'une pomme"></div>
+  <div class="txt"><h2 class="ribbon script">Trou normand</h2><ul>
+   <li style="--i:0">Petite sorbet de pomme sur un lit de calva</li></ul></div>
+ </section>
+
+ <section class="course rev" id="plat">
+  <div class="art" data-art="plat" role="img" aria-label="Grand plateau de fruits de mer sur glace pilée avec huîtres, langoustines et citron, et un verre d'Alsace à pied vert"></div>
+  <div class="txt"><h2 class="ribbon script">Plat</h2><ul>
+   <li style="--i:0">Plateaux de fruits de mer du coin<span class="pair">arrosé d'un bon blanc d'alsace</span></li></ul></div>
+ </section>
+
+ <section class="course" id="fromage">
+  <div class="art" data-art="fromage" role="img" aria-label="Plateau de fromages, comté, emmental, chèvre, pavé et maroilles, raisins, noix, et une bouteille de bordeaux qui se verse"></div>
+  <div class="txt"><h2 class="ribbon script">Fromage</h2><ul>
+   <li style="--i:0">Plateau de fromage avec un panaché divin de comté, chèvre, emmental, pavé et autre maroilles<span class="pair">avec un bon bordeaux pas tout jeune</span></li></ul></div>
+ </section>
+
+ <section class="course rev" id="dessert">
+  <div class="art" data-art="dessert" role="img" aria-label="Omelette norvégienne meringuée et flambée, part de gâteau glacé aux fruits et flûte de champagne"></div>
+  <div class="txt"><h2 class="ribbon script">Dessert</h2><ul>
+   <li style="--i:0">Gâteau glacé aux fruits</li>
+   <li style="--i:1">Omelette norvégienne à l'ancienne</li>
+   <li style="--i:2">Champagne pour arroser la nouvelle année</li></ul></div>
+ </section>
+
+ <section class="course" id="douceurs">
+  <div class="art" data-art="douceurs" role="img" aria-label="Tour de macarons, bonbons, bol de fruits secs, tasse de café fumante et petit verre de digestif"></div>
+  <div class="txt"><h2 class="ribbon script">Petites douceurs</h2><p class="pair" style="margin:-6px 0 14px;font-size:21px">pour prolonger la soirée</p><ul>
+   <li style="--i:0">Assortiment de macarons</li>
+   <li style="--i:1">Fruits secs</li>
+   <li style="--i:2">Bonbons pour les gourmands</li>
+   <li style="--i:3">Café, soft, dijo pour les gaillards</li></ul></div>
+ </section>
+</main>
+
+<section class="band games" id="jeux">
+ <h2 class="script goldtxt">Les jeux de la soirée</h2>
+ <p class="lead">Trois petits jeux entre deux plats, pour les petits et les grands.</p>
+ <div class="tabs" role="tablist">
+  <button role="tab" id="t1" aria-selected="true" data-g="g1">Attrape-bouchons</button>
+  <button role="tab" id="t2" aria-selected="false" data-g="g2">Memory gourmand</button>
+  <button role="tab" id="t3" aria-selected="false" data-g="g3">Pile à minuit</button>
+ </div>
+ <div class="stage">
+  <div class="game" id="g1">
+   <div class="hud"><span>Score <b id="g1s">0</b></span><span>Temps <b id="g1t">40</b> s</span><span>Vies <b id="g1l">♥♥♥</b></span><span>Record <b id="g1b">0</b></span></div>
+   <canvas id="g1c" aria-label="Jeu : attrape les bouchons et les macarons avec le seau à champagne"></canvas>
+   <div class="over" id="g1o"><h3>Attrape-bouchons</h3><p>Fais glisser le seau à champagne avec le doigt. Bouchon +1, macaron +2, étoile dorée +5. Évite les réveils du 1er janvier !</p><button id="g1go">Jouer</button></div>
+  </div>
+  <div class="game" id="g2" hidden>
+   <div class="hud"><span>Coups <b id="g2m">0</b></span><span>Paires <b id="g2p">0</b>/8</span><span>Record <b id="g2b">–</b></span></div>
+   <div class="grid" id="g2g"></div>
+   <div class="row" style="margin-top:12px"><button class="ghost" id="g2r">Nouvelle partie</button></div>
+   <div class="over" id="g2o" hidden><h3>Bravo !</h3><p id="g2msg"></p><button id="g2go">Rejouer</button></div>
+  </div>
+  <div class="game" id="g3" hidden>
+   <div class="hud"><span>Niveau <b id="g3n">1</b></span><span>Série <b id="g3s">0</b></span><span>Record <b id="g3b">0</b></span></div>
+   <svg id="clock" viewBox="0 0 300 300" role="img" aria-label="Horloge dont l'aiguille tourne : arrête-la pile sur minuit"></svg>
+   <p class="res" id="g3r">Arrête l'aiguille pile sur minuit !</p>
+   <div class="row"><button id="g3go">Stop !</button></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <h2 class="script goldtxt">Bonne année !</h2>
+ <p>Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p>
+ <div class="btns"><button id="boom2">Tirer un feu d'artifice</button></div>
+ <p class="small">Musique : « Le Beau Danube bleu » de Johann Strauss fils, la valse du concert du Nouvel An de Vienne, « Disco 76 », un morceau original dans l'esprit des années 70, et « Auld Lang Syne » en swing, orchestrés et joués en direct par votre navigateur. Vous pouvez aussi choisir votre propre morceau dans le lecteur.</p>
+</footer>
+
+<div id="player"><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div><label class="vh" for="track">Morceau</label><select id="track"><option value="waltz">Valse de minuit · Le Beau Danube bleu</option><option value="disco">Disco 76 · ambiance années 70</option><option value="jazz">Auld Lang Syne · swing jazz</option><option value="own">Ma propre musique…</option></select><input type="file" id="own" accept="audio/*" hidden><button id="play" aria-pressed="false">Musique</button></div>
+
+<script>
+{
+const R=(a,b)=>a+Math.random()*(b-a);
+const spk=(x,y,r,d=0)=>`<path class="spk" style="animation-delay:${d}s" d="M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z" fill="#fff4c4"/>`;
+const spks=(n,w,h,y0=0)=>Array.from({length:n},(_,i)=>spk(R(10,w-10),R(y0,h),R(3,7),R(0,2).toFixed(2))).join('');
+const bubbles=(x,y,w,n,h)=>Array.from({length:n},()=>`<circle class="bub" cx="${R(x-w,x+w).toFixed(1)}" cy="${y}" r="${R(.8,2).toFixed(1)}" fill="#fff" style="--h:${-h}px;animation-delay:${R(0,2.6).toFixed(2)}s;animation-duration:${R(1.8,3.2).toFixed(2)}s"/>`).join('');
+let uid=0;
+/* flûte: x centre, y bas du pied, k échelle */
+const flute=(x,y,k=1,cls='')=>{const id='fl'+(uid++),h=k*120,b=k*22,top=y-k*230;
+ const bowl=`M${x-b} ${top}C${x-b-2*k} ${top+60*k} ${x-14*k} ${top+h-10*k} ${x} ${top+h}C${x+14*k} ${top+h-10*k} ${x+b+2*k} ${top+60*k} ${x+b} ${top}Z`;
+ return `<g class="${cls}"><clipPath id="${id}"><path d="${bowl}"/></clipPath>
+ <ellipse cx="${x}" cy="${y}" rx="${30*k}" ry="${6*k}" fill="url(#glass)" stroke="#fff6" stroke-width="1"/>
+ <path d="M${x-2*k} ${top+h}L${x-2*k} ${y-3*k}L${x+2*k} ${y-3*k}L${x+2*k} ${top+h}Z" fill="#fff5"/>
+ <g clip-path="url(#${id})"><rect x="${x-b-4}" y="${top+28*k}" width="${2*b+8}" height="${h}" fill="url(#champ)"/>${bubbles(x,top+h-8*k,b*.6,10,h*.7)}<rect x="${x-b-4}" y="${top+24*k}" width="${2*b+8}" height="${6*k}" fill="#fffbe6" opacity=".9"/></g>
+ <path d="${bowl}" fill="url(#glass)" stroke="#fff8" stroke-width="1.2"/>
+ <path d="M${x-b+5*k} ${top+8*k}C${x-b+3*k} ${top+50*k} ${x-b+8*k} ${top+80*k} ${x-6*k} ${top+100*k}" stroke="#fff" stroke-opacity=".55" stroke-width="${2.5*k}" fill="none" stroke-linecap="round"/></g>`};
+/* verre à vin: wine fill gradient, stem colour */
+const wglass=(x,y,k,fill,stem='#fff5',level=.5,wave=false)=>{const id='wg'+(uid++),top=y-k*170,r=k*34;
+ const bowl=`M${x-r*.8} ${top}C${x-r*1.15} ${top+40*k} ${x-r} ${top+88*k} ${x} ${top+92*k}C${x+r} ${top+88*k} ${x+r*1.15} ${top+40*k} ${x+r*.8} ${top}Z`;
+ const ly=top+92*k*(1-level);
+ return `<g><clipPath id="${id}"><path d="${bowl}"/></clipPath>
+ <ellipse cx="${x}" cy="${y}" rx="${28*k}" ry="${6*k}" fill="${stem}" opacity=".9"/>
+ <path d="M${x-2.5*k} ${top+90*k}L${x-2*k} ${y}L${x+2*k} ${y}L${x+2.5*k} ${top+90*k}Z" fill="${stem}"/>
+ <g clip-path="url(#${id})"><g class="${wave?'wave':''}"><path d="M${x-r*1.4} ${ly}q${10*k} ${-5*k} ${20*k} 0t${20*k} 0t${20*k} 0t${20*k} 0t${20*k} 0t${20*k} 0V${top+100*k}H${x-r*1.4}Z" fill="${fill}"/></g></g>
+ <path d="${bowl}" fill="url(#glass)" stroke="#fff8" stroke-width="1.2"/>
+ <path d="M${x-r*.7} ${top+10*k}C${x-r*.95} ${top+40*k} ${x-r*.8} ${top+70*k} ${x-r*.35} ${top+84*k}" stroke="#fff" stroke-opacity=".5" stroke-width="${2.5*k}" fill="none" stroke-linecap="round"/></g>`};
+const shrimp=(x,y,s=1,d=0)=>`<g class="bob" style="animation-delay:${d}s"><path transform="translate(${x} ${y}) scale(${s})" d="M0 0C-14 -2 -18 -16 -8 -22C2 -28 16 -20 14 -8L8 -9C9 -16 0 -19 -5 -15C-11 -10 -7 -4 0 -5Z" fill="url(#prawn)" stroke="#a8361a" stroke-width=".8"/><path transform="translate(${x} ${y}) scale(${s})" d="M14 -8l8 4 -6 4z" fill="#e8602e"/></g>`;
+const dill=(x,y,c='#5c9e3c')=>`<g class="swayb" stroke="${c}" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M${x} ${y}l0 -14M${x} ${y-6}l-6 -6M${x} ${y-9}l6 -6M${x} ${y-12}l-4 -6M${x} ${y-3}l7 -3"/></g>`;
+const rasp=(x,y,c='#c4123b')=>`<g>${[[0,0],[5,-1],[2,-5],[-3,-4],[-4,1],[1,4],[6,4]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="3.2" fill="${c}"/><circle cx="${x+a-1}" cy="${y+b-1}" r="1" fill="#fff8"/>`).join('')}</g>`;
+const currant=(x,y)=>`<g>${[[0,0],[7,3],[13,1],[4,8],[11,9]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="4" fill="#d3122b"/><circle cx="${x+a-1.3}" cy="${y+b-1.3}" r="1.2" fill="#fff9"/>`).join('')}<path d="M${x} ${y-4}q8 -10 16 -6" stroke="#4a6b2a" stroke-width="1.5" fill="none"/></g>`;
+const macaron=(x,y,c,f,s=1,d=0)=>`<g class="hop" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="8" rx="26" ry="10" fill="${c}"/><ellipse cx="0" cy="8" rx="26" ry="10" fill="#000" opacity=".2"/><path d="M-26 8C-26 16 26 16 26 8L26 4H-26Z" fill="${c}"/><rect x="-25" y="-2" width="50" height="7" rx="3" fill="${f}"/><path d="M-26 -2C-26 -22 26 -22 26 -2C26 4 -26 4 -26 -2Z" fill="${c}"/><path d="M-26 -1h52" stroke="#0002" stroke-width="2" stroke-dasharray="2 2"/><ellipse cx="-8" cy="-11" rx="10" ry="3.5" fill="#fff" opacity=".35"/></g></g>`;
+const bonbon=(x,y,c,r=0,d=0)=>`<g class="rock" style="animation-delay:${d}s"><g transform="translate(${x} ${y}) rotate(${r})"><path d="M-12 0L-24 -9L-22 0L-24 9Z M12 0L24 -9L22 0L24 9Z" fill="${c}" opacity=".85"/><ellipse cx="0" cy="0" rx="13" ry="10" fill="${c}"/><path d="M-8 -6C-2 -10 6 -8 9 -3" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>`;
+const oyster=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-34 0C-36 -18 -12 -26 8 -24C30 -22 40 -8 34 6C26 20 -28 20 -34 0Z" fill="url(#shell)" stroke="#4a463f" stroke-width="1"/><path d="M-26 0C-26 -12 -8 -17 8 -16C24 -14 30 -6 26 3C20 12 -22 12 -26 0Z" fill="url(#oyster)"/><path d="M-16 -2C-10 -9 10 -10 18 -3" stroke="#8a7f6a" stroke-width="1.5" fill="none"/><ellipse cx="-6" cy="-6" rx="7" ry="3" fill="#fff" opacity=".6"/></g>`;
+const langou=(x,y,r=0,s=1,d=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 0C20 -10 50 -10 70 2C60 10 40 14 24 12C30 20 22 28 12 24C2 20 -6 8 0 0Z" fill="url(#prawn)" stroke="#a8361a"/><path d="M14 -3l2 14M26 -6l2 16M38 -6l1 16M50 -4l0 12" stroke="#a8361a" stroke-width="1"/><circle cx="64" cy="0" r="2" fill="#2a0d05"/><g class="sway" style="animation-delay:${d}s;transform-origin:0 0"><path d="M68 -2C90 -30 120 -34 150 -24M66 -4C80 -40 100 -54 128 -58" stroke="#d9481f" stroke-width="1.4" fill="none"/></g><path d="M60 6C72 10 80 22 74 30C70 22 62 18 56 14" fill="#e65b2a"/></g>`;
+const lemon=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-18 0A18 18 0 0 1 18 0Z" fill="#f7d321" stroke="#e0a800" stroke-width="2"/><path d="M-14 -1A14 14 0 0 1 14 -1Z" fill="#fff3a0"/><path d="M0 -1L0 -13M0 -1L-9 -10M0 -1L9 -10M0 -1L-13 -4M0 -1L13 -4" stroke="#f7d321" stroke-width="1.5"/></g>`;
+const grapes=(x,y,c,hl)=>`<g class="sway"><path d="M${x} ${y-12}q4 -10 12 -12" stroke="#5a4020" stroke-width="2" fill="none"/>${[[0,0],[-9,4],[9,4],[-14,13],[0,12],[14,13],[-8,21],[8,21],[0,30],[-3,39]].map(([a,b])=>`<circle cx="${x+a}" cy="${y+b}" r="7" fill="${c}"/><circle cx="${x+a-2.5}" cy="${y+b-2.5}" r="2" fill="${hl}"/>`).join('')}</g>`;
+const walnut=(x,y)=>`<g><ellipse cx="${x}" cy="${y}" rx="11" ry="9" fill="#a8743a"/><path d="M${x-8} ${y}q4 -6 8 0t8 0M${x} ${y-8}v16" stroke="#6b4216" stroke-width="1.6" fill="none"/></g>`;
+const glow=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#glow)"/>`;
+const shadow=(x,y,rx)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${rx*.12}" fill="#000" opacity=".45"/>`;
+const ribbonCurl=(d,c='url(#goldh)',w=6)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+const vb='viewBox="0 0 400 300"';
+
+const art={
+hero:`<svg viewBox="0 0 320 340">
+ ${glow(160,70,140)}
+ <g class="burst" style="animation-delay:0s">${Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2;return`<path d="M${160+Math.cos(a)*14} ${86+Math.sin(a)*14}L${160+Math.cos(a)*48} ${86+Math.sin(a)*48}" stroke="#fff2b0" stroke-width="2.4" stroke-linecap="round"/>`}).join('')}</g>
+ ${spks(16,320,300)}
+ ${ribbonCurl('M10 300C60 260 40 230 90 230S120 290 170 280S230 230 300 250',undefined,7)}
+ <path class="flow" d="M10 300C60 260 40 230 90 230S120 290 170 280S230 230 300 250" stroke="#fffbe0" stroke-opacity=".7" stroke-width="2" fill="none" stroke-linecap="round"/>
+ ${ribbonCurl('M30 330C80 300 120 320 150 300S230 310 310 300','#b8862a',4)}
+ ${Array.from({length:14},(_,i)=>{const a=-Math.PI/2+(i/13-.5)*2.4;return`<circle class="splash" cx="160" cy="96" r="${R(2,4).toFixed(1)}" fill="#fff2b0" style="--sx:${(Math.cos(a)*R(40,80)).toFixed(0)}px;--sy:${(Math.sin(a)*R(40,80)+30).toFixed(0)}px"/>`}).join('')}
+ <g class="clinkL">${flute(118,320,1.25)}</g>
+ <g class="clinkR">${flute(202,320,1.25)}</g>
+ ${shadow(160,322,110)}
+</svg>`,
+aperitif:`<svg ${vb}>
+ ${glow(200,150,190)}
+ <path d="M30 238L372 222L384 258L44 276Z" fill="url(#slate)"/><path d="M44 276L384 258L384 264L46 282Z" fill="#0a0a0b"/>
+ <g transform="translate(300 214)"><ellipse cx="0" cy="0" rx="58" ry="14" fill="#6b3e16"/>
+  <path d="M-58 0C-58 -46 58 -46 58 0Z" fill="url(#bread)"/>
+  <path d="M-30 -20l10 8M-6 -28l10 8M18 -24l10 8" stroke="#7a4513" stroke-width="2"/>
+  <g transform="translate(0 -6)"><path d="M-36 -2l14 -16l14 16z" fill="#f6e6c4"/><path d="M-36 -2l14 -16l14 16z" fill="none" stroke="#e5734a" stroke-width="2"/><path d="M-4 -2l14 -16l14 16z" fill="#f6e6c4" stroke="#8a5a2a"/><path d="M20 -2l12 -14l12 14z" fill="#f6e6c4" stroke="#5c9e3c" stroke-width="2"/></g>
+  <g class="lid"><path d="M-60 -8C-60 -64 60 -64 60 -8C40 -2 -40 -2 -60 -8Z" fill="url(#bread)" stroke="#7a4513"/><path d="M-30 -40l10 8M-6 -48l10 8M18 -44l10 8" stroke="#7a4513" stroke-width="2"/></g></g>
+ <g transform="translate(36 0)">
+ <path d="M60 128L118 128L112 232Q89 240 66 232Z" fill="#fff1"/>
+ <clipPath id="v1"><path d="M60 128L118 128L112 232Q89 240 66 232Z"/></clipPath>
+ <g clip-path="url(#v1)"><rect x="50" y="200" width="80" height="40" fill="#c98f4e"/><rect x="50" y="160" width="80" height="40" fill="#f5ead2"/><rect x="50" y="148" width="80" height="14" fill="#ee7d4a"/></g>
+ <path d="M60 128L118 128L112 232Q89 240 66 232Z" fill="url(#glass)" stroke="#fffa"/>
+ ${shrimp(86,148,1.1,0)}${dill(100,146)}
+ <path d="M130 140L178 140L174 232Q154 240 134 232Z" fill="#fff1"/>
+ <clipPath id="v2"><path d="M130 140L178 140L174 232Q154 240 134 232Z"/></clipPath>
+ <g clip-path="url(#v2)"><rect x="120" y="206" width="70" height="40" fill="#b4793f"/><rect x="120" y="172" width="70" height="36" fill="#fbf1dc"/><rect x="120" y="160" width="70" height="14" fill="#d96a3c"/></g>
+ <path d="M130 140L178 140L174 232Q154 240 134 232Z" fill="url(#glass)" stroke="#fffa"/>
+ ${shrimp(152,160,1,.7)}${dill(166,158)}
+ </g>
+ <g transform="translate(150 246)"><rect x="-30" y="-12" width="60" height="18" rx="3" fill="url(#bread)"/><path d="M-26 -12C-16 -24 0 -10 8 -20C16 -26 24 -16 26 -12Z" fill="#f2875c"/><path d="M-20 -16C-10 -20 0 -14 6 -18" stroke="#ffd2b8" stroke-width="2" fill="none"/>${[[-4,-22],[0,-24],[4,-21],[2,-18]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="2.2" fill="#c21f1f"/>`).join('')}${dill(14,-18)}</g>
+ <g class="rock" style="transform-origin:50% 100%">${flute(40,262,.72)}</g>
+ ${spks(10,400,140)}
+</svg>`,
+entree:`<svg ${vb}>
+ ${glow(200,170,200)}
+ ${wglass(340,212,.9,'url(#whitew)','#fff5',.45,true)}
+ <ellipse cx="190" cy="214" rx="176" ry="62" fill="#000" opacity=".4"/>
+ <ellipse cx="190" cy="206" rx="172" ry="60" fill="url(#plate)" stroke="url(#goldh)" stroke-width="3"/>
+ <ellipse cx="190" cy="206" rx="130" ry="42" fill="none" stroke="#e7bf5a33"/>
+ <g transform="translate(140 206)">
+  <rect x="-56" y="-6" width="96" height="22" rx="5" fill="url(#bread)"/>
+  <path d="M-50 -6h84a6 6 0 0 1 0 0v-30a8 8 0 0 0 -8 -8h-68a8 8 0 0 0 -8 8z" fill="url(#foie)"/><path d="M-50 -36h84" stroke="#f9e2c9" stroke-width="3"/><path d="M-40 -22q20 -6 40 2" stroke="#c98a63" stroke-width="1.5" fill="none"/>
+  <rect x="-60" y="18" width="40" height="10" rx="3" fill="#7a2a3a"/>
+ </g>
+ <g class="rock" style="transform-origin:50% 100%"><g transform="translate(62 196)"><circle r="20" fill="#5a1a33"/><circle r="15" fill="#c33e5a"/><circle r="8" fill="#f3b6a7"/>${Array.from({length:10},(_,i)=>`<circle cx="${Math.cos(i)*10}" cy="${Math.sin(i*1.7)*10}" r="1.2" fill="#fff3"/>`).join('')}</g></g>
+ ${rasp(210,226)}${rasp(228,232,'#8e1d47')}${rasp(70,232)}
+ <g transform="translate(262 194)">${[0,1,2,3,4].map(i=>`<path d="M0 0C${-20+i*4} ${-20+i*2} ${20-i*4} ${-24+i*2} ${10-i*2} 0" fill="${i%2?'#f39a76':'#e9785a'}" stroke="#ffd1bd" stroke-width="1" transform="rotate(${i*70})"/>`).join('')}<circle r="5" fill="#f9b59a"/></g>
+ ${dill(250,180)}${dill(284,186)}${lemon(300,224,15)}
+ ${Array.from({length:18},()=>`<rect class="bub" x="${R(60,320).toFixed(0)}" y="60" width="2.2" height="2.2" fill="#f1d27a" style="--h:150px;animation-duration:${R(3,6).toFixed(1)}s;animation-delay:${R(0,4).toFixed(1)}s"/>`).join('')}
+ ${spks(8,400,120)}
+</svg>`,
+trou:`<svg ${vb}>
+ ${glow(200,150,180)}
+ ${shadow(200,272,90)}
+ <ellipse cx="200" cy="270" rx="50" ry="9" fill="url(#glass)" stroke="#fff6"/>
+ <path d="M196 262L196 200L204 200L204 262Z" fill="#fff4"/>
+ <clipPath id="cp"><path d="M110 132Q200 250 290 132Z"/></clipPath>
+ <g clip-path="url(#cp)"><g class="wave"><path d="M100 166q12 -6 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0V260H100Z" fill="url(#calva)"/></g></g>
+ <g transform="translate(200 128)"><circle cx="-26" cy="0" r="34" fill="#f1ebb4"/><circle cx="20" cy="-8" r="34" fill="#eaf0b8"/>${Array.from({length:22},()=>`<circle cx="${R(-50,44).toFixed(0)}" cy="${R(-34,20).toFixed(0)}" r="1.6" fill="#d6cf86"/>`).join('')}
+  <g class="swayb"><path d="M10 -40C20 -60 40 -58 44 -48C36 -42 22 -40 10 -40Z" fill="#3f9d4a"/><path d="M10 -40C2 -62 -18 -62 -20 -52C-12 -46 0 -42 10 -40Z" fill="#57b85f"/></g></g>
+ <path d="M110 132Q200 250 290 132Z" fill="url(#glass)" stroke="#fffa" stroke-width="1.4"/>
+ <ellipse cx="200" cy="132" rx="90" ry="10" fill="none" stroke="#fffa" stroke-width="1.4"/>
+ <g transform="translate(324 200)"><path d="M-24 -50L24 -50L20 60L-20 60Z" fill="#fff1"/><clipPath id="sh"><path d="M-24 -50L24 -50L20 60L-20 60Z"/></clipPath><g clip-path="url(#sh)"><rect x="-30" y="-6" width="60" height="70" fill="url(#calva)"/></g><path d="M-24 -50L24 -50L20 60L-20 60Z" fill="url(#glass)" stroke="#fffa"/><rect x="-20" y="52" width="40" height="8" fill="#fff3"/></g>
+ <g transform="translate(278 50)"><path class="drop" d="M0 0C-5 8 -6 14 0 14C6 14 5 8 0 0Z" fill="#f0a63a"/></g>
+ <g class="rock"><g transform="translate(70 212)"><path d="M0 -40C-30 -54 -56 -26 -46 6C-36 36 -12 40 0 32C12 40 36 36 46 6C56 -26 30 -54 0 -40Z" fill="#c8262c"/><path d="M-30 -30C-40 -16 -40 0 -32 14" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 -40C30 -54 56 -26 46 6C40 22 30 30 20 30C34 10 34 -20 14 -36Z" fill="#8fbf3a" opacity=".55"/><path d="M0 -38L4 -56" stroke="#5a3a18" stroke-width="4" stroke-linecap="round"/><path d="M4 -52C14 -66 30 -62 32 -56C22 -50 12 -50 4 -52Z" fill="#4c9a3d"/></g></g>
+ ${spks(10,400,110)}
+</svg>`,
+plat:`<svg ${vb}>
+ ${glow(220,150,200)}
+ ${wglass(46,238,1.05,'url(#whitew)','#3f8a3c',.5,true)}
+ ${shadow(232,270,150)}
+ <path d="M86 150C96 250 368 250 378 150Z" fill="url(#silver)"/>
+ <ellipse cx="232" cy="150" rx="146" ry="34" fill="#cfd6dc"/>
+ <ellipse cx="232" cy="150" rx="138" ry="28" fill="url(#ice)"/>
+ ${Array.from({length:40},()=>{const x=R(110,354),y=R(132,170);return`<path d="M${x.toFixed(0)} ${y.toFixed(0)}l${R(4,9).toFixed(0)} -3l3 6l-8 3z" fill="#fff" opacity=".85"/>`}).join('')}
+ ${langou(250,120,-18,1,0)}${langou(200,110,-30,.9,.6)}
+ ${oyster(140,150,-10)}${oyster(196,162,6)}${oyster(270,160,-4)}${oyster(330,146,12)}
+ ${lemon(320,128,-20)}${lemon(110,136,20)}
+ ${dill(300,140)}${dill(176,142)}
+ <path d="M232 222l-30 34h60z" fill="#6c7279"/><rect x="190" y="254" width="84" height="8" rx="3" fill="#8e959c"/>
+ ${spks(14,400,200,110)}
+</svg>`,
+fromage:`<svg ${vb}>
+ ${glow(200,160,200)}
+ <g transform="translate(302 49) rotate(-116) scale(.6)"><path d="M-14 -90h28v40c0 14 22 24 22 48v130h-72v-130c0-24 22-34 22-48z" fill="url(#bottle)"/><rect x="-16" y="-96" width="32" height="12" rx="3" fill="#6a1022"/><rect x="-30" y="14" width="60" height="64" rx="4" fill="#efe3c6"/><text x="0" y="40" font-family="Great Vibes" font-size="17" text-anchor="middle" fill="#5a1020">Bordeaux</text><text x="0" y="62" font-family="Cormorant Garamond" font-weight="700" font-size="14" text-anchor="middle" fill="#5a1020">1998</text></g>
+ <path class="pour" d="M250 76C258 90 266 120 268 160" stroke="#8a0f24" stroke-width="5" fill="none" stroke-linecap="round"/>
+ ${wglass(272,252,.85,'url(#redw)','#fff5',.4,true)}
+ <path d="M14 250L318 236L330 270L26 286Z" fill="url(#slate)"/>
+ <g transform="translate(70 226)"><path d="M-44 0L44 0L40 -40Z" fill="url(#cheese)"/><path d="M-44 0L40 -40L44 0Z" fill="none"/><path d="M-44 0L-40 6L48 6L44 0Z" fill="#b8873a"/><path d="M40 -40L44 0L48 6L44 -34Z" fill="#a57124"/></g>
+ <g transform="translate(150 230)"><path d="M-40 0L40 0L-30 -48Z" fill="#f6df92"/><path d="M-40 0L40 0L38 6L-42 6Z" fill="#e1bb5c"/>${[[-20,-14,6],[-4,-8,4],[-26,-30,4],[6,-4,3]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#d9b24c"/>`).join('')}</g>
+ <g transform="translate(206 232)"><rect x="-36" y="-22" width="72" height="26" rx="13" fill="#fbfaf4"/><path d="M-30 -10h60" stroke="#4a4a4a" stroke-width="1.5" stroke-dasharray="3 3"/><ellipse cx="36" cy="-9" rx="8" ry="13" fill="#f3efe1" stroke="#d6d0bd"/></g>
+ <g transform="translate(110 262)"><rect x="-30" y="-24" width="54" height="26" rx="3" fill="#d9772b"/><path d="M-26 -20l46 20M-26 -6l30 8M-10 -24l34 14" stroke="#b2561a" stroke-width="1.2"/><rect x="-30" y="-2" width="54" height="5" fill="#f7e2a8"/></g>
+ <g transform="translate(36 264)"><rect x="-22" y="-20" width="38" height="22" rx="2" fill="#efe0b8"/><rect x="-22" y="-20" width="38" height="4" fill="#c9a865"/></g>
+ ${grapes(250,150,'#b8d36a','#f1f8c8')}${grapes(226,166,'#5b2a62','#b48ac0')}
+ ${walnut(176,262)}${walnut(196,268)}${walnut(160,272)}
+ ${spks(8,400,120)}
+</svg>`,
+dessert:`<svg ${vb}>
+ ${glow(170,150,200)}
+ ${shadow(160,268,140)}
+ <ellipse cx="160" cy="258" rx="150" ry="22" fill="#d9d6cf"/><ellipse cx="160" cy="254" rx="140" ry="17" fill="#f6f3ec"/>
+ <path d="M40 252C40 170 90 140 160 140C230 140 280 170 280 252Z" fill="#fff6e7"/>
+ ${Array.from({length:30},(_,i)=>{const t=i/29,x=46+t*228,yb=252-Math.sin(t*Math.PI)*104,h=R(18,30);return`<path d="M${(x-11).toFixed(0)} ${(yb+12).toFixed(0)}Q${x.toFixed(0)} ${(yb-h).toFixed(0)} ${(x+3).toFixed(0)} ${(yb-h-8).toFixed(0)}Q${(x+4).toFixed(0)} ${(yb-6).toFixed(0)} ${(x+12).toFixed(0)} ${(yb+12).toFixed(0)}Z" fill="url(#meringue)"/>`}).join('')}
+ ${Array.from({length:22},(_,i)=>{const x=70+(i%6)*34+(i>11?16:0),y=228-Math.floor(i/6)*24;return`<path d="M${x-10} ${y+12}Q${x} ${y-14} ${x+2} ${y-20}Q${x+4} ${y-6} ${x+10} ${y+12}Z" fill="url(#meringue)"/>`}).join('')}
+ <g opacity=".95">${[[120,128,1],[160,118,1.3],[200,128,1.05],[140,124,.8],[182,120,.9]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) scale(${s})"><path class="flame" style="animation-delay:${i*.13}s;animation-duration:${(.4+i*.07).toFixed(2)}s" d="M0 10C-14 4 -14 -18 0 -44C4 -24 16 -16 12 0C10 8 6 10 0 10Z" fill="url(#flame)"/></g>`).join('')}</g>
+ ${currant(70,246)}${currant(240,244)}
+ <g transform="translate(330 214)"><path d="M-36 30L34 30L34 -10L-36 -10Z" fill="#f6efe6"/><rect x="-36" y="-10" width="70" height="12" fill="#f2c4cf"/><rect x="-36" y="10" width="70" height="10" fill="#c3e3a0"/><path d="M-36 -10L34 -10L28 -22L-30 -22Z" fill="#fff"/><path d="M-20 -26a8 8 0 1 1 16 0Z" fill="#e3263b"/><circle cx="10" cy="-26" r="8" fill="#7fb045"/><circle cx="10" cy="-26" r="4" fill="#c8e89a"/><circle cx="24" cy="-28" r="5" fill="#3b2d7a"/></g>
+ <g class="rock" style="transform-origin:50% 100%">${flute(366,170,.62)}</g>
+ ${spks(12,400,110)}
+</svg>`,
+douceurs:`<svg ${vb}>
+ ${glow(150,150,190)}
+ <path d="M70 252L230 252L200 110Z" fill="none"/>
+ ${[['#f28bb1','#fff1f6'],['#a6d47a','#f5ffe6'],['#f3b562','#fff2d8'],['#6b3f2a','#e8c9a8'],['#b9a4e6','#f6f0ff'],['#f6d84b','#fffbe0']].map(([c,f],i)=>{const row=i<3?0:i<5?1:2,col=i<3?i:i<5?i-3:0;const x=row===0?90+col*56:row===1?118+col*56:146,y=246-row*42;return macaron(x,y,c,f,1,(i*.25).toFixed(2))}).join('')}
+ <g transform="translate(300 230)"><ellipse cx="0" cy="18" rx="56" ry="10" fill="#0e0b08"/><ellipse cx="0" cy="18" rx="50" ry="7" fill="#2b2622"/>
+  <path d="M-34 -24L34 -24C34 6 22 16 0 16C-22 16 -34 6 -34 -24Z" fill="url(#cup)"/><path d="M34 -16C52 -16 52 6 30 6" stroke="#1d1a17" stroke-width="7" fill="none"/>
+  <ellipse cx="0" cy="-24" rx="34" ry="7" fill="#2a1609"/><ellipse cx="0" cy="-24" rx="30" ry="5" fill="#5a2f12"/><ellipse cx="-6" cy="-25" rx="10" ry="2" fill="#a8683a" opacity=".6"/>
+  <g stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"><path class="steam" d="M-12 -34c-10 -12 10 -20 0 -34s10 -22 0 -34"/><path class="steam" style="animation-delay:.7s" d="M8 -34c-10 -12 10 -20 0 -34s10 -22 0 -34"/></g></g>
+ <g transform="translate(370 250)"><path d="M-14 -40L14 -40L11 0L-11 0Z" fill="#fff1"/><rect x="-12" y="-22" width="24" height="22" fill="url(#calva)" opacity=".9"/><path d="M-14 -40L14 -40L11 0L-11 0Z" fill="url(#glass)" stroke="#fffa"/></g>
+ <g transform="translate(240 272)"><path d="M-44 -18C-40 10 40 10 44 -18Z" fill="#3b2a20"/><ellipse cx="0" cy="-18" rx="44" ry="10" fill="#4d382b"/>${Array.from({length:16},()=>`<ellipse cx="${R(-34,34).toFixed(0)}" cy="${R(-26,-14).toFixed(0)}" rx="5.5" ry="3.5" fill="${['#b07a3a','#7a4a20','#e6c38a','#5a1a1a','#c9965a'][Math.floor(R(0,5))]}" transform="rotate(${R(-40,40).toFixed(0)})"/>`).join('')}</g>
+ ${bonbon(44,272,'#e2263b',-20,0)}${bonbon(160,284,'#2f7de0',14,.6)}${bonbon(318,286,'#f2b51c',-8,1.1)}${bonbon(28,232,'#7bc043',30,.3)}
+ ${ribbonCurl('M0 210C30 190 20 170 50 160S80 150 70 130',undefined,4)}
+ ${spks(12,400,120)}
+</svg>`
+};
+document.getElementById('heroart').innerHTML=art.hero;
+document.querySelectorAll('[data-art]').forEach(el=>el.innerHTML=art[el.dataset.art]);
+
+/* compte à rebours */
+const target=new Date(2027,0,1,0,0,0);
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const tick=()=>{let s=Math.max(0,Math.floor((target-new Date())/1000));
+ if(s===0){$('countlbl').textContent='Bonne année 2027 !';$('count').style.display='none';return}
+ $('cd').textContent=Math.floor(s/86400);s%=86400;$('ch').textContent=pad(Math.floor(s/3600));s%=3600;$('cm').textContent=pad(Math.floor(s/60));$('cs').textContent=pad(s%60)};
+tick();setInterval(tick,1000);
+
+/* feux d'artifice + confettis */
+const cv=$('fx'),cx=cv.getContext('2d');const still=false;
+let W=0,H=0,dpr=Math.min(2,devicePixelRatio||1);
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};size();addEventListener('resize',size);
+const parts=[],rockets=[],conf=[];
+const pal=[[255,226,140],[255,245,210],[231,191,90],[255,170,90],[255,120,140],[180,220,255]];
+const explode=(x,y,big)=>{const c=pal[Math.floor(Math.random()*pal.length)],n=big?110:70,sp=big?5.2:3.8;
+ for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=Math.random()**.5*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:R(.008,.018),c})}};
+const launch=(x=R(.15,.85)*W,big=false)=>{rockets.push({x,y:H,vx:R(-.6,.6),vy:-R(9,12)*Math.min(1,H/800+.3),ty:R(.12,.4)*H,big})};
+for(let i=0;i<46;i++)conf.push({x:R(0,1),y:R(0,1),s:R(3,6),v:R(.0004,.0011),r:R(0,6),vr:R(-.05,.05),c:Math.random()<.7?'#e7bf5a':'#fff3c4'});
+let last=0,auto=0;
+const loop=t=>{const dt=Math.min(50,t-last)/16.7;last=t;
+ cx.globalCompositeOperation='destination-out';cx.fillStyle='rgba(0,0,0,.22)';cx.fillRect(0,0,W,H);
+ cx.globalCompositeOperation='lighter';
+ for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.x+=r.vx*dt;r.y+=r.vy*dt;r.vy+=.12*dt;cx.fillStyle='#fff1c0';cx.fillRect(r.x-1.5,r.y,3,6);if(r.vy>-1||r.y<=r.ty){explode(r.x,r.y,r.big);rockets.splice(i,1)}}
+ for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.045*dt;p.vx*=.985;p.vy*=.985;p.l-=p.d*dt;if(p.l<=0){parts.splice(i,1);continue}
+  cx.fillStyle=`rgba(${p.c[0]},${p.c[1]},${p.c[2]},${p.l})`;cx.beginPath();cx.arc(p.x,p.y,1.8,0,7);cx.fill()}
+ cx.globalCompositeOperation='source-over';
+ for(const f of conf){f.y+=f.v*dt;f.r+=f.vr*dt;if(f.y>1.02){f.y=-.02;f.x=Math.random()}
+  cx.save();cx.translate(f.x*W+Math.sin(t/900+f.r)*12,f.y*H);cx.rotate(f.r);cx.globalAlpha=.55;cx.fillStyle=f.c;cx.fillRect(-f.s/2,-f.s/4,f.s,f.s/2*Math.abs(Math.cos(f.r*2))+1);cx.restore()}
+ if(t-auto>2600){auto=t;if(Math.random()<.7)launch()}
+ requestAnimationFrame(loop)};
+if(!still)requestAnimationFrame(loop);
+const show=()=>{if(still)return;for(let i=0;i<6;i++)setTimeout(()=>launch(undefined,true),i*260)};
+
+/* musique : Auld Lang Syne façon jazz, synthétisée en direct */
+let ac=null,master=null,rev=null,playing=false,timer=null,nextT=0,step=0;
+const BPM=104,SB=60/BPM;
+const mf=m=>440*2**((m-69)/12);
+const N={G3:55,A3:57,C4:60,D4:62,E4:64,G4:67,A4:69,C5:72};
+const V=[[N.C4,1.5],[N.C4,.5],[N.C4,1],[N.E4,1],[N.D4,1.5],[N.C4,.5],[N.D4,1],[N.E4,1],[N.C4,1.5],[N.C4,.5],[N.E4,1],[N.G4,1],[N.A4,3],[N.A4,1],
+ [N.G4,1.5],[N.E4,.5],[N.E4,1],[N.C4,1],[N.D4,1.5],[N.C4,.5],[N.D4,1],[N.E4,1],[N.C4,1.5],[N.A3,.5],[N.A3,1],[N.G3,1],[N.C4,3],[N.A4,1]];
+const C=[[N.G4,1.5],[N.E4,.5],[N.E4,1],[N.C4,1],[N.D4,1.5],[N.C4,.5],[N.D4,1],[N.A4,1],[N.G4,1.5],[N.E4,.5],[N.E4,1],[N.G4,1],[N.A4,3],[N.C5,1],
+ [N.G4,1.5],[N.E4,.5],[N.E4,1],[N.C4,1],[N.D4,1.5],[N.C4,.5],[N.D4,1],[N.E4,1],[N.C4,1.5],[N.A3,.5],[N.A3,1],[N.G3,1],[N.C4,3]];
+const CH={C69:[36,[52,57,62,67]],Dm7:[38,[53,57,60,64]],G7:[31,[53,59,64,69]],C7:[36,[52,58,62,67]],F6:[41,[57,62,65,69]],Fd:[42,[57,60,63,66]],C6:[43,[52,57,60,64]],Am7:[33,[55,60,64,67]],Fm7:[41,[57,60,64,67]],A7:[33,[55,61,64,67]],E7:[40,[56,62,64]]};
+const prog=[[['C69',2],['Dm7',1],['G7',1]],[['Dm7',2],['G7',2]],[['C69',2],['C7',2]],[['F6',2],['Fd',2]],[['C6',2],['Am7',2]],[['Dm7',2],['G7',2]],[['Fm7',2],['G7',2]],[['C69',2],['A7',2]]];
+const intro=[[['C69',4]],[['Am7',4]],[['Dm7',4]],[['G7',4]]];
+/* construction de la partition (temps en battements) */
+const song={notes:[],chords:[],len:0,secs:[]};
+const addMel=(seq,start,inst)=>{let b=start;for(const[n,d]of seq){song.notes.push({b,n,d,inst});b+=d}};
+let b0=0;
+intro.forEach(bar=>{let b=b0;bar.forEach(([c,d])=>{song.chords.push({b,c,d});b+=d});b0+=4});
+song.notes.push({b:15,n:N.G3,d:1,inst:'vib'});
+const parts3=['vib','vib','big'];
+parts3.forEach((inst,k)=>{const st=b0;prog.forEach(bar=>{let b=b0;bar.forEach(([c,d])=>{song.chords.push({b,c,d});b+=d});b0+=4});
+ song.secs.push(st);
+ const seq=k===0?V:C.concat(k===1?[[N.A4,1]]:[]);addMel(seq,st,inst)});
+song.notes.push({b:b0+2,n:N.G4,d:.5,inst:'glk'},{b:b0+2.5,n:N.C5,d:.5,inst:'glk'},{b:b0+3,n:84,d:1,inst:'glk'});
+b0+=4;song.chords.push({b:b0-4,c:'C69',d:4});
+song.len=b0;
+const swing=b=>{const f=b-Math.floor(b);return Math.floor(b)+(Math.abs(f-.5)<.01?2/3:f)};
+song.notes.forEach(n=>n.t=swing(n.b));
+/* basse ambulante */
+song.bass=[];
+song.chords.forEach((c,i)=>{const r=CH[c.c][0],nx=song.chords[i+1],nr=nx?CH[nx.c][0]:36;
+ const line=c.d===4?[r,r+4,r+7,nr+(nr>r?-1:1)]:c.d===2?[r,nr+(nr>r?-1:1)]:[r];
+ line.forEach((n,j)=>song.bass.push({t:c.b+j,n}))});
+let events=[];
+song.notes.forEach(n=>events.push({t:n.t,k:'mel',n}));
+song.bass.forEach(n=>events.push({t:n.t,k:'bass',n}));
+song.chords.forEach(c=>{events.push({t:c.b,k:'comp',c,d:.6});if(c.d>=2)events.push({t:c.b+1+2/3,k:'comp',c,d:.3})});
+for(let b=0;b<song.len;b++){events.push({t:b,k:'ride'});if(b%2)events.push({t:b+2/3,k:'ride',soft:1}),events.push({t:b,k:'brush'});if(b%4===0)events.push({t:b,k:'beat',bar:b/4})}
+events.sort((a,b)=>a.t-b.t);
+
+const noiseBuf=()=>{const len=ac.sampleRate,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;return buf};
+let NB=null;
+const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)};
+const out=(node,wet=.25)=>{node.connect(master);const s=ac.createGain();s.gain.value=wet;node.connect(s);s.connect(rev)};
+const vib=(m,t,d,vol=.22)=>{const g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),tr=ac.createOscillator(),tg=ac.createGain();
+ o.type='sine';o.frequency.value=mf(m);o2.type='sine';o2.frequency.value=mf(m)*4;g2.gain.value=.12;
+ tr.frequency.value=5.5;tg.gain.value=.25;const tm=ac.createGain();tm.gain.value=.75;tr.connect(tg);tg.connect(tm.gain);
+ o.connect(tm);o2.connect(g2);g2.connect(tm);tm.connect(g);env(g,t,.008,vol,Math.max(.8,d*SB*1.8));out(g,.35);
+ [o,o2,tr].forEach(x=>{x.start(t);x.stop(t+d*SB*2+1)})};
+const glk=(m,t,vol=.08)=>{const g=ac.createGain(),o=ac.createOscillator();o.type='sine';o.frequency.value=mf(m);o.connect(g);env(g,t,.003,vol,.9);out(g,.5);o.start(t);o.stop(t+1)};
+const keys=(ms,t,d,vol=.05)=>ms.forEach((m,i)=>{const g=ac.createGain(),o=ac.createOscillator(),f=ac.createBiquadFilter();o.type='triangle';o.frequency.value=mf(m);f.type='lowpass';f.frequency.value=1800;o.connect(f);f.connect(g);env(g,t+i*.012,.006,vol,d*SB+.25);out(g,.3);o.start(t);o.stop(t+d*SB+.6)});
+const bass=(m,t,vol=.28)=>{const g=ac.createGain(),o=ac.createOscillator(),f=ac.createBiquadFilter();o.type='triangle';o.frequency.value=mf(m);f.type='lowpass';f.frequency.value=700;o.connect(f);f.connect(g);env(g,t,.01,vol,SB*.95);out(g,.08);o.start(t);o.stop(t+SB+.3)};
+const hat=(t,vol,hp=7000,dec=.18)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=NB;f.type='highpass';f.frequency.value=hp;s.connect(f);f.connect(g);env(g,t,.002,vol,dec);out(g,.15);s.start(t,Math.random()*.5,.5)};
+const pop=t=>{hat(t,.5,900,.08);const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(140,t+.12);o.connect(g);env(g,t,.002,.3,.12);out(g,.3);o.start(t);o.stop(t+.2);
+ for(let i=0;i<26;i++)hat(t+.15+Math.random()*1.4,.02+Math.random()*.03,9000,.03)};
+const play=(e,t)=>{
+ if(e.k==='mel'){const n=e.n;if(n.inst==='big'){vib(n.n,t,n.d,.2);vib(n.n+12,t,n.d,.09);if(Math.random()<.5)glk(n.n+24,t+SB*.5)}else if(n.inst==='glk')glk(n.n,t,.12);else vib(n.n,t,n.d)}
+ else if(e.k==='bass')bass(e.n.n,t);
+ else if(e.k==='comp')keys(CH[e.c.c][1],t,e.d);
+ else if(e.k==='ride')hat(t,e.soft?.03:.05);
+ else if(e.k==='brush')hat(t,.035,2500,.12);
+ else if(e.k==='beat'){const ms=Math.max(0,(t-ac.currentTime)*1000);setTimeout(()=>{if(!playing)return;if(e.bar%2===0||e.bar>=20)launch(undefined,e.bar>=20)},ms)}};
+const beatFx=big=>{const ms=Math.max(0,(fxAt-ac.currentTime)*1000);setTimeout(()=>{if(playing)launch(undefined,big)},ms)};
+const SPBw=60/168;
+let idx=0;
+let cur=null,fxAt=0;
+const songs={jazz:{ev:events.map(e=>({t:e.t,run:T=>play(e,T)})),len:song.len,bpm:BPM}};
+const sched=()=>{while(playing&&cur){if(idx>=cur.ev.length){idx=0;nextT+=cur.len*60/cur.bpm}const e=cur.ev[idx];const t=nextT+e.t*60/cur.bpm;if(t>ac.currentTime+.3)break;fxAt=t;e.run(t);idx++}};
+const initAudio=()=>{const AC=window.AudioContext||window.webkitAudioContext;ac=new AC();master=ac.createGain();master.gain.value=.8;
+  const comp=ac.createDynamicsCompressor();master.connect(comp);const lim=ac.createWaveShaper(),cv2=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv2[i]=Math.tanh(x*1.2)/Math.tanh(1.2)}lim.curve=cv2;comp.connect(lim);lim.connect(ac.destination);
+  rev=ac.createConvolver();const L=ac.sampleRate*2.6,ir=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*(1-i/L)**3}rev.buffer=ir;const rg=ac.createGain();rg.gain.value=.5;rev.connect(rg);rg.connect(comp);NB=noiseBuf()};
+/* valse : Le Beau Danube bleu (J. Strauss II, domaine public), orchestre synthétisé */
+const strings=(m,t,d,vol=.06,att=.25)=>{const g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=2200;f.Q.value=.4;
+ [-7,7,0].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+d+1.2)});
+ f.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+att);g.gain.setValueAtTime(vol,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+1);out(g,.55)};
+const violin=(m,t,d,vol=.11)=>{const g=ac.createGain(),f=ac.createBiquadFilter(),lfo=ac.createOscillator(),lg=ac.createGain();f.type='lowpass';f.frequency.value=3200;
+ lfo.frequency.value=5.6;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(mf(m)*.006,t+.25);lfo.connect(lg);
+ [-5,5].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;lg.connect(o.frequency);o.connect(f);o.start(t);o.stop(t+d+.9)});
+ lfo.start(t);lfo.stop(t+d+.9);f.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.05);g.gain.setTargetAtTime(vol*.75,t+.1,.2);g.gain.setValueAtTime(vol*.75,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.6);out(g,.5)};
+const flute2=(m,t,d,vol=.07)=>{const g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();o.type='sine';o2.type='triangle';o.frequency.value=o2.frequency.value=mf(m);g2.gain.value=.3;o.connect(g);o2.connect(g2);g2.connect(g);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.04);g.gain.setValueAtTime(vol,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.4);out(g,.5);[o,o2].forEach(x=>{x.start(t);x.stop(t+d+.5)})};
+const brass=(m,t,d,vol=.07)=>{const g=ac.createGain(),f=ac.createBiquadFilter();f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(400,t);f.frequency.linearRampToValueAtTime(2400,t+.08);f.frequency.setTargetAtTime(1300,t+.1,.3);
+ [-4,4].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;o.connect(f);o.start(t);o.stop(t+d+.6)});
+ f.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.04);g.gain.setValueAtTime(vol*.8,t+d);g.gain.exponentialRampToValueAtTime(.0001,t+d+.4);out(g,.35)};
+const pizz=(ms,t,vol=.06)=>ms.forEach(m=>{const g=ac.createGain(),o=ac.createOscillator(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=mf(m);f.type='lowpass';f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(500,t+.2);o.connect(f);f.connect(g);env(g,t,.004,vol,.28);out(g,.4);o.start(t);o.stop(t+.5)});
+const contra=(m,t,vol=.32)=>{const g=ac.createGain(),o=ac.createOscillator(),f=ac.createBiquadFilter();o.type='triangle';o.frequency.value=mf(m);f.type='lowpass';f.frequency.value=500;o.connect(f);f.connect(g);env(g,t,.01,vol,.7);out(g,.2);o.start(t);o.stop(t+1)};
+const timp=(m,t,vol=.4)=>{const g=ac.createGain(),o=ac.createOscillator();o.type='sine';o.frequency.setValueAtTime(mf(m)*1.5,t);o.frequency.exponentialRampToValueAtTime(mf(m),t+.08);o.connect(g);env(g,t,.003,vol,1.1);out(g,.4);o.start(t);o.stop(t+1.3)};
+const cymbal=(t,vol=.18)=>hat(t,vol,3500,2.2);
+const harp=(ms,t,sp=.06)=>ms.forEach((m,i)=>glk(m,t+i*sp,.06));
+const WC={D:[50,[66,69,74]],A7:[45,[67,69,73]],Em:[52,[67,71,76]],G:[43,[67,71,74]]};
+const WM=[[62,1],
+ [62,1],[66,1],[69,1], [69,3], [null,1],[81,1],[81,1], [null,1],[78,1],[62,1],
+ [62,1],[66,1],[69,1], [69,3], [null,1],[81,1],[81,1], [null,1],[79,1],[61,1],
+ [61,1],[64,1],[71,1], [71,3], [null,1],[83,1],[83,1], [null,1],[80,1],[61,1],
+ [61,1],[64,1],[71,1], [71,3], [null,1],[83,1],[83,1], [null,1],[81,1],[62,1],
+ [62,1],[66,1],[69,1], [74,3], [null,1],[86,1],[86,1], [null,1],[81,1],[62,1],
+ [62,1],[66,1],[69,1], [74,3], [null,1],[86,1],[86,1], [null,1],[83,1],[64,1],
+ [64,1],[67,1],[71,1], [71,3], [83,1],[81,1],[78,1], [74,1],[76,1],[73,1], [74,3], [null,3]];
+const WH=['D','D','D','D','D','D','D','A7','A7','A7','A7','A7','A7','A7','A7','D','D','D','D','D','D','D','D','Em','Em','Em','A7','A7','D','D'];
+const waltz=(()=>{const ev=[],L=t=>ev.push(t);let b=0;
+ /* intro : trémolo de cordes, harpe, bouchon */
+ L({t:0,run:T=>{pop(T);strings(57,T,6*SPBw,.03,3);strings(62,T,6*SPBw,.03,3);strings(69,T,6*SPBw,.025,3)}});
+ [0,3,6,9].forEach((x,i)=>L({t:x,run:T=>harp([62,66,69,74,78,81,86].map(m=>m-(i%2?0:0)),T,.07)}));
+ L({t:9,run:T=>timp(45,T,.3)});L({t:10.5,run:T=>timp(45,T,.3)});
+ b=12;
+ const theme=(start,pass)=>{let t=start-1;
+  WM.forEach(([n,d],i)=>{if(n!==null){const T0=t,nn=n,dd=d;L({t:T0,run:T=>{const D=dd*SPBw;violin(nn,T,D,pass?.12:.1);if(pass){flute2(nn+12,T,D,.045);if(dd===1&&nn>76)glk(nn+12,T,.07)}else if(dd===3)strings(nn-12,T,D,.03,.1)}})}t+=d});
+  WH.forEach((c,i)=>{const t0=start+i*3,[bs,ch]=WC[c];
+   L({t:t0,run:T=>{contra(bs,T);if(pass&&i%4===0)timp(bs<48?bs+12:bs,T,.25);if(i%2===0)strings(ch[0]-12,T,6*SPBw,pass?.035:.025,.4)}});
+   L({t:t0+.9,run:T=>pizz(ch,T,pass?.05:.04)});L({t:t0+2,run:T=>pizz(ch,T,pass?.045:.035)});
+   if(pass&&i%8===7)L({t:t0,run:T=>cymbal(T,.12)});
+   if(i%4===0)L({t:t0,run:T=>beatFx(i>=8||pass)})});
+  return start+WH.length*3};
+ b=theme(b+1,0);b=theme(b+1,1);
+ /* final : accord fortissimo */
+ L({t:b,run:T=>{[50,62,66,69,74,78,81].forEach(m=>brass(m,T,2.4,.05));strings(86,T,3,.04,.05);timp(38,T,.5);cymbal(T,.25);beatFx(true);harp([74,78,81,86,90,93,98],T+.3,.05)}});
+ L({t:b+2,run:T=>{timp(38,T,.45);brass(38,T,.8,.08);brass(50,T,.8,.06)}});
+ b+=6;ev.sort((x,y)=>x.t-y.t);return{ev,len:b,bpm:168}})();
+songs.waltz=waltz;
+/* disco 70s original */
+const kick=(t,vol=.4)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);o.connect(g);env(g,t,.002,vol,.25);out(g,.03);o.start(t);o.stop(t+.35)};
+const clap=(t,vol=.14)=>{[0,.012,.024].forEach(d=>hat(t+d,vol,1200,.12))};
+const sbass=(m,t,d,vol=.14)=>{const g=ac.createGain(),o=ac.createOscillator(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=mf(m);f.type='lowpass';f.Q.value=6;f.frequency.setValueAtTime(1400,t);f.frequency.exponentialRampToValueAtTime(260,t+.15);o.connect(f);f.connect(g);env(g,t,.005,vol,d);out(g,.05);o.start(t);o.stop(t+d+.2)};
+const DC={Am9:[45,[60,64,67,71]],D9:[50,[60,64,66,69]],Gma7:[43,[59,62,66,67]],Cma7:[48,[59,64,67,71]],F7:[41,[57,60,63,65]],E7:[40,[56,59,62,64]]};
+const DP=['Am9','D9','Gma7','Cma7','Am9','D9','F7','E7'];
+const DM=[[76,.5],[79,.5],[81,1],[null,.5],[81,.5],[79,.5],[76,.5], [74,1],[76,1.5],[null,1.5],
+ [72,.5],[74,.5],[76,1],[null,.5],[79,.5],[78,.5],[74,.5], [71,3],[null,1],
+ [76,.5],[79,.5],[81,1],[null,.5],[84,.5],[83,.5],[81,.5], [79,1],[81,1.5],[null,1.5],
+ [77,.5],[76,.5],[74,1],[72,.5],[71,1],[null,1], [68,2],[71,1],[null,1]];
+const disco=(()=>{const ev=[],L=x=>ev.push(x);const bars=8,sections=[0,1,1];let b=0;
+ L({t:0,run:T=>{pop(T);harp([69,72,76,79,81,84,88],T+.2,.05)}});b=4;
+ for(let i=0;i<4;i++)L({t:i,run:T=>{kick(T,.5)}});
+ sections.forEach((withMel,si)=>{const st=b;
+  DP.forEach((c,i)=>{const t0=st+i*4,[bs,ch]=DC[c];
+   for(let q=0;q<4;q++){const tq=t0+q;L({t:tq,run:T=>kick(T)});L({t:tq+.5,run:T=>hat(T,.07,6000,.22)});L({t:tq+.25,run:T=>hat(T,.025)});L({t:tq+.75,run:T=>hat(T,.025)});
+    if(q%2)L({t:tq,run:T=>clap(T)});
+    L({t:tq,run:T=>sbass(bs,T,.22)});L({t:tq+.5,run:T=>sbass(bs+12,T,.18,.11)})}
+   L({t:t0,run:T=>{strings(ch[0]+12,T,4*60/118,.025,.3);strings(ch[2]+12,T,4*60/118,.022,.3)}});
+   [1.5,3.5].forEach(o=>L({t:t0+o,run:T=>keys(ch.map(m=>m+12),T,.25,.05)}));
+   if(i%4===0)L({t:t0,run:T=>beatFx(si>0)});
+   if(i%2===1&&withMel===0)L({t:t0+2.5,run:T=>{brass(ch[3]+12,T,.2,.06);brass(ch[1]+12,T,.2,.05)}})});
+  if(withMel){let t=st;DM.forEach(([n,d])=>{if(n!==null){const tt=t,nn=n,dd=d;L({t:tt,run:T=>{const D=dd*60/118;brass(nn,T,D*.9,.07);if(si===2){violin(nn+12,T,D,.07)}else flute2(nn+12,T,D,.04)}})}t+=d})}
+  if(si===2)L({t:st+bars*4-1,run:T=>{for(let k=0;k<4;k++)L2(T+k*.12)}});
+  b=st+bars*4});
+ function L2(T){hat(T,.1,800,.1)}
+ L({t:b,run:T=>{[45,57,60,64,67,71].forEach(m=>brass(m,T,1.6,.05));cymbal(T,.25);kick(T);beatFx(true)}});
+ b+=4;ev.sort((x,y)=>x.t-y.t);return{ev,len:b,bpm:118}})();
+songs.disco=disco;
+const startMusic=()=>{if(!ac)initAudio();master.gain.cancelScheduledValues(ac.currentTime);master.gain.value=.8;
+ ac.resume();cur=songs[track()]||songs.waltz;master.gain.value=cur===songs.disco?.55:.8;playing=true;idx=0;nextT=ac.currentTime+.3;if(cur===songs.jazz){nextT+=.9;pop(ac.currentTime+.1)}timer=setInterval(sched,60);sched();return true};
+const stopMusic=()=>{playing=false;clearInterval(timer);if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>{if(!playing&&ac){master.gain.cancelScheduledValues(ac.currentTime);master.gain.value=.8}},900)}};
+const ui=()=>{$('player').classList.toggle('on',playing);$('play').textContent=playing?'Couper':'Musique';$('play').setAttribute('aria-pressed',playing)};
+const track=()=>$('track').value;
+let ownA=null;
+const toggle=()=>{try{
+ if(track()==='own'){if(!ownA){$('own').click();return}if(playing){ownA.pause();playing=false}else{ownA.play().catch(()=>{});playing=true}}
+ else if(playing)stopMusic();else startMusic()}catch(err){playing=false}ui()};
+$('own').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(playing&&!ownA)stopMusic();if(ownA){ownA.pause();URL.revokeObjectURL(ownA.src)}ownA=new Audio(URL.createObjectURL(f));ownA.loop=true;ownA.play().then(()=>{playing=true;ui()}).catch(()=>{playing=false;ui()});const o=$('track').querySelector('[value=own]');o.textContent=f.name.replace(/\.[^.]+$/,'').slice(0,40)});
+$('track').addEventListener('change',()=>{const was=playing;if(ownA&&!ownA.paused){ownA.pause()}else if(playing)stopMusic();playing=false;
+ if(track()==='own'){if(!ownA)$('own').click();else{ownA.currentTime=0;ownA.play().catch(()=>{});playing=true}}else if(was)startMusic();ui()});
+$('play').addEventListener('click',toggle);
+$('go').addEventListener('click',()=>{if(!playing&&(track()!=='own'||ownA))toggle();show();document.getElementById('aperitif').scrollIntoView({behavior:still?'auto':'smooth'})});
+$('boom').addEventListener('click',show);$('boom2').addEventListener('click',show);
+setTimeout(show,600);
+
+/* v2 : bokeh, étincelles au toucher, effets sonores */
+const bk=$('bokeh');bk.innerHTML=Array.from({length:18},()=>{const z=R(30,140);return`<i style="width:${z.toFixed(0)}px;height:${z.toFixed(0)}px;left:${R(-5,95).toFixed(0)}%;top:${R(0,100).toFixed(0)}%;--d:${R(9,20).toFixed(1)}s;--dl:${R(-20,0).toFixed(1)}s;--x:${R(-60,60).toFixed(0)}px;--y:${R(-120,40).toFixed(0)}px"></i>`}).join('');
+const sfx=(notes,vol=.1)=>{try{if(!ac)initAudio();if(ac.state!=='running')ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.value=.8;const t=ac.currentTime+.02;notes.forEach((m,i)=>glk(m,t+i*.07,vol))}catch(e){}};
+document.querySelectorAll('.art,#heroart').forEach(el=>el.addEventListener('click',e=>{explode(e.clientX,e.clientY,true);explode(e.clientX+R(-60,60),e.clientY+R(-60,20),false);sfx([84,88,91,96],.07)}));
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const r=en.target.getBoundingClientRect();launch(r.left+r.width*R(.2,.8),true);io.unobserve(en.target)}}),{threshold:.4});
+document.querySelectorAll('.course').forEach(c=>io.observe(c));
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const fanfare=()=>{try{if(!ac)initAudio();if(ac.state!=='running')ac.resume();const T=ac.currentTime+.05;[[67,0,.18],[72,.2,.18],[76,.4,.18],[79,.6,.6],[76,.95,.18],[79,1.15,1]].forEach(([m,d,l])=>{brass(m,T+d,l,.06);brass(m-12,T+d,l,.04)});[48,55,60,64].forEach(m=>strings(m,T+1.15,1.2,.03,.1));cymbal(T+1.15,.15);timp(36,T+1.15,.4)}catch(e){}};
+const bapGo=()=>{fanfare();const r=$('bap').getBoundingClientRect();for(let i=0;i<5;i++)setTimeout(()=>explode(r.left+r.width*R(.15,.85),r.top+r.height*R(.1,.5),true),i*180+1100)};
+$('bapb').addEventListener('click',bapGo);$('bap').querySelector('h2').addEventListener('click',bapGo);
+const bio=new IntersectionObserver(es=>{if(es[0].isIntersecting){const r=$('bap').getBoundingClientRect();for(let i=0;i<3;i++)setTimeout(()=>explode(r.left+r.width*R(.2,.8),r.top+r.height*.3,true),i*250);bio.disconnect()}},{threshold:.5});bio.observe($('bap'));
+
+{const fe=document.documentElement,can=document.fullscreenEnabled||document.webkitFullscreenEnabled;if(can){$('fs').hidden=false;$('fs').addEventListener('click',()=>{try{const on=document.fullscreenElement||document.webkitFullscreenElement;if(on)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const r=(fe.requestFullscreen||fe.webkitRequestFullscreen).call(fe);r&&r.catch&&r.catch(()=>{})}}catch(e){}})}}
+
+/* onglets */
+const tabs=[...document.querySelectorAll('.tabs button')];
+const pick=b=>{tabs.forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.g).hidden=x!==b});if(b.dataset.g!=='g1')g1.stop();if(b.dataset.g==='g1')g1.size();if(b.dataset.g!=='g3')g3.pause();};
+tabs.forEach(b=>b.addEventListener('click',()=>pick(b)));
+
+/* jeu 1 : attrape-bouchons */
+const g1=(()=>{const c=$('g1c'),x=c.getContext('2d');let w=0,h=0,run=false,items=[],pops=[],px=.5,score=0,lives=3,tl=40,lt=0,spawn=0,raf=0,best=store.get('g1best',0);
+ $('g1b').textContent=best;
+ const size=()=>{const r=c.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);w=r.width;h=r.height;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);draw()};
+ const types=[{k:'cork',p:1,w:46},{k:'cork',p:1,w:30},{k:'mac',p:2,w:22},{k:'star',p:5,w:6},{k:'clock',p:0,w:14}];
+ const pickT=()=>{let r=Math.random()*118;for(const t of types){if((r-=t.w)<0)return t}return types[0]};
+ const cork=(X,Y,a)=>{x.save();x.translate(X,Y);x.rotate(a);x.fillStyle='#c48a4a';x.beginPath();(x.roundRect?x.roundRect(-9,-4,18,20,5):x.rect(-9,-4,18,20));x.fill();x.fillStyle='#e7bf5a';x.beginPath();x.ellipse(0,-6,12,7,0,0,7);x.fill();x.fillStyle='#fff3c0';x.fillRect(-7,-9,6,3);x.restore()};
+ const mac=(X,Y,col)=>{x.fillStyle=col;x.beginPath();x.ellipse(X,Y-5,16,9,0,Math.PI,0);x.fill();x.beginPath();x.ellipse(X,Y+5,16,8,0,0,Math.PI);x.fill();x.fillStyle='#fff6e8';x.fillRect(X-15,Y-4,30,8);x.fillStyle='#fff6';x.beginPath();x.ellipse(X-5,Y-9,6,2,0,0,7);x.fill()};
+ const star=(X,Y,a)=>{x.save();x.translate(X,Y);x.rotate(a);x.fillStyle='#ffd650';x.beginPath();for(let i=0;i<10;i++){const r=i%2?7:17,t=i*Math.PI/5;x.lineTo(Math.sin(t)*r,-Math.cos(t)*r)}x.fill();x.restore()};
+ const clock=(X,Y,a)=>{x.save();x.translate(X,Y);x.rotate(Math.sin(a*3)*.25);x.fillStyle='#d42a2a';x.beginPath();x.arc(-10,-14,6,0,7);x.arc(10,-14,6,0,7);x.fill();x.beginPath();x.arc(0,0,16,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(0,0,12,0,7);x.fill();x.strokeStyle='#222';x.lineWidth=2;x.beginPath();x.moveTo(0,0);x.lineTo(0,-8);x.moveTo(0,0);x.lineTo(6,2);x.stroke();x.restore()};
+ const bucket=X=>{const Y=h-34;x.fillStyle='#000a';x.beginPath();x.ellipse(X,h-8,46,6,0,0,7);x.fill();const g=x.createLinearGradient(X-40,0,X+40,0);g.addColorStop(0,'#5d6166');g.addColorStop(.4,'#eef2f5');g.addColorStop(1,'#4a4e53');x.fillStyle=g;x.beginPath();x.moveTo(X-42,Y-14);x.lineTo(X+42,Y-14);x.lineTo(X+32,Y+24);x.lineTo(X-32,Y+24);x.fill();x.fillStyle='#d9e3ea';x.beginPath();x.ellipse(X,Y-14,42,7,0,0,7);x.fill();x.fillStyle='#16361f';x.fillRect(X-12,Y-44,12,32);x.fillStyle='#e7bf5a';x.fillRect(X-13,Y-50,14,10);x.fillStyle='#fff';for(let i=0;i<6;i++){x.globalAlpha=.8;x.fillRect(X-34+i*12,Y-18+(i%2)*3,7,5)}x.globalAlpha=1};
+ const draw=()=>{if(!w)return;x.clearRect(0,0,w,h);for(let i=0;i<30;i++){x.fillStyle=`rgba(255,217,122,${.05+.05*Math.sin(lt/600+i)})`;x.beginPath();x.arc((i*97)%w,(i*53)%h,2+i%4,0,7);x.fill()}
+  for(const it of items){if(it.t.k==='cork')cork(it.x,it.y,it.a);else if(it.t.k==='mac')mac(it.x,it.y,it.c);else if(it.t.k==='star')star(it.x,it.y,it.a);else clock(it.x,it.y,it.a)}
+  bucket(px*w);x.font='600 22px "Cormorant Garamond",serif';x.textAlign='center';for(const p of pops){x.globalAlpha=Math.max(0,p.l);x.fillStyle=p.c;x.fillText(p.s,p.x,p.y);x.globalAlpha=1}};
+ const hud=()=>{$('g1s').textContent=score;$('g1t').textContent=Math.ceil(tl);$('g1l').textContent='♥'.repeat(Math.max(0,lives))+'♡'.repeat(Math.max(0,3-lives))};
+ const end=()=>{run=false;cancelAnimationFrame(raf);const rec=score>best;if(rec){best=score;store.set('g1best',best);$('g1b').textContent=best}
+  $('g1o').innerHTML=`<h3>${rec?'Nouveau record !':'Fin de partie'}</h3><p>Tu as attrapé <b>${score}</b> points${rec?' : à toi la dernière coupe !':'.'}</p><button id="g1go">Rejouer</button>`;$('g1o').hidden=false;$('g1go').onclick=start;if(rec)show();sfx(rec?[72,76,79,84,88]:[67,64,60],.09)};
+ const step=t=>{const dt=Math.min(50,t-lt)/1000;lt=t;tl-=dt;if(tl<=0||lives<=0){tl=Math.max(0,tl);hud();draw();end();return}
+  const lvl=1+(40-tl)/20;spawn-=dt;if(spawn<=0){spawn=R(.45,.9)/lvl;const ty=pickT();items.push({t:ty,x:R(30,w-30),y:-20,v:R(110,170)*lvl*(ty.k==='star'?1.3:1),a:R(0,6),va:R(-3,3),c:['#f28bb1','#a6d47a','#f3b562','#b9a4e6','#6b3f2a'][Math.floor(R(0,5))]})}
+  const bx=px*w,by=h-48;
+  for(let i=items.length-1;i>=0;i--){const it=items[i];it.y+=it.v*dt;it.a+=it.va*dt;
+   if(it.y>by-14&&it.y<by+18&&Math.abs(it.x-bx)<44){items.splice(i,1);if(it.t.k==='clock'){lives--;pops.push({x:it.x,y:by-20,s:'Debout ! −1 vie',c:'#ff8a8a',l:1});sfx([52,48],.12);if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}}else{score+=it.t.p;pops.push({x:it.x,y:by-20,s:'+'+it.t.p,c:'#fff2b0',l:1});sfx(it.t.k==='star'?[84,88,91,96]:[79+it.t.p*2],.07);if(it.t.k==='star')explode(c.getBoundingClientRect().left+it.x,c.getBoundingClientRect().top+it.y,false)}continue}
+   if(it.y>h+30)items.splice(i,1)}
+  for(let i=pops.length-1;i>=0;i--){pops[i].y-=40*dt;pops[i].l-=dt*1.2;if(pops[i].l<=0)pops.splice(i,1)}
+  hud();draw();raf=requestAnimationFrame(step)};
+ const start=()=>{size();items=[];pops=[];score=0;lives=3;tl=40;spawn=0;run=true;$('g1o').hidden=true;hud();lt=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(step)};
+ const move=e=>{const r=c.getBoundingClientRect();px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(!run)draw()};
+ c.addEventListener('pointerdown',e=>{move(e);c.setPointerCapture?.(e.pointerId)});c.addEventListener('pointermove',move);
+ addEventListener('keydown',e=>{if(!run)return;if(e.key==='ArrowLeft'){px=Math.max(0,px-.06);e.preventDefault()}if(e.key==='ArrowRight'){px=Math.min(1,px+.06);e.preventDefault()}});
+ $('g1go').onclick=start;new ResizeObserver(size).observe(c);
+ return{size,stop:()=>{if(run){run=false;cancelAnimationFrame(raf);$('g1o').hidden=false}}}})();
+
+/* jeu 2 : memory gourmand */
+const icons={
+ flute:`<svg viewBox="84 80 72 248">${flute(120,320,1)}</svg>`,
+ huitre:`<svg viewBox="-40 -32 80 58">${oyster(0,0,-8)}</svg>`,
+ macaron:`<svg viewBox="-32 -26 64 48">${macaron(0,0,'#f28bb1','#fff1f6')}</svg>`,
+ pomme:`<svg viewBox="-56 -70 112 112"><path d="M0 -40C-30 -54 -56 -26 -46 6C-36 36 -12 40 0 32C12 40 36 36 46 6C56 -26 30 -54 0 -40Z" fill="#c8262c"/><path d="M-30 -30C-40 -16 -40 0 -32 14" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 -38L4 -56" stroke="#5a3a18" stroke-width="4" stroke-linecap="round"/><path d="M4 -52C14 -66 30 -62 32 -56C22 -50 12 -50 4 -52Z" fill="#4c9a3d"/></svg>`,
+ fromage:`<svg viewBox="-50 -48 100 62"><path d="M-44 0L44 0L-30 -42Z" fill="#f6df92"/><path d="M-44 0L44 0L42 8L-46 8Z" fill="#e1bb5c"/><circle cx="-20" cy="-12" r="6" fill="#d9b24c"/><circle cx="0" cy="-6" r="4" fill="#d9b24c"/><circle cx="-28" cy="-26" r="4" fill="#d9b24c"/></svg>`,
+ bonbon:`<svg viewBox="-28 -16 56 32">${bonbon(0,0,'#2f7de0',0)}</svg>`,
+ raisin:`<svg viewBox="-26 -28 52 80">${grapes(0,0,'#5b2a62','#b48ac0')}</svg>`,
+ langou:`<svg viewBox="-6 -62 160 96">${langou(0,0,0,1)}</svg>`};
+const keysI=Object.keys(icons);
+const g2=(()=>{let open=[],moves=0,pairs=0,lock=false,best=store.get('g2best',null);$('g2b').textContent=best??'–';
+ const deal=()=>{const deck=[...keysI,...keysI].sort(()=>Math.random()-.5);open=[];moves=0;pairs=0;lock=false;$('g2m').textContent=0;$('g2p').textContent=0;$('g2o').hidden=true;
+  $('g2g').innerHTML=deck.map((k,i)=>`<button class="card" data-k="${k}" aria-label="Carte ${i+1}"><span class="in"><span class="b">26</span><span class="f">${icons[k]}</span></span></button>`).join('')};
+ $('g2g').addEventListener('click',e=>{const b=e.target.closest('.card');if(!b||lock||b.classList.contains('up')||b.classList.contains('ok'))return;b.classList.add('up');open.push(b);sfx([76],.05);
+  if(open.length===2){moves++;$('g2m').textContent=moves;const[a,c]=open;if(a.dataset.k===c.dataset.k){setTimeout(()=>{a.classList.add('ok');c.classList.add('ok');a.classList.remove('up');c.classList.remove('up');sfx([79,84,88],.07);const r=c.getBoundingClientRect();explode(r.left+r.width/2,r.top+r.height/2,false)},350);open=[];pairs++;$('g2p').textContent=pairs;
+    if(pairs===keysI.length){const rec=best===null||moves<best;if(rec){best=moves;store.set('g2best',best);$('g2b').textContent=best}setTimeout(()=>{$('g2msg').textContent=`Toutes les paires en ${moves} coups${rec?', nouveau record !':'.'}`;$('g2o').hidden=false;show();sfx([72,76,79,84,88,91],.08)},700)}}
+   else{lock=true;setTimeout(()=>{a.classList.remove('up');c.classList.remove('up');open=[];lock=false},900)}}});
+ $('g2r').onclick=deal;$('g2go').onclick=deal;deal();})();
+
+/* jeu 3 : pile à minuit */
+const g3=(()=>{const svg=$('clock');let ang=R(60,300),sp=140,run=true,lvl=1,streak=0,last=0,best=store.get('g3best',0),raf=0,wait=false;$('g3b').textContent=best;
+ const romans=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+ svg.innerHTML=`<circle cx="150" cy="150" r="140" fill="url(#gold)"/><circle cx="150" cy="150" r="128" fill="#140d05"/>
+  ${Array.from({length:60},(_,i)=>{const a=i*6*Math.PI/180,r1=i%5?118:110;return`<line x1="${150+Math.sin(a)*r1}" y1="${150-Math.cos(a)*r1}" x2="${150+Math.sin(a)*124}" y2="${150-Math.cos(a)*124}" stroke="#e7bf5a" stroke-width="${i%5?1:3}"/>`}).join('')}
+  ${romans.map((t,i)=>{const a=i*30*Math.PI/180;return`<text x="${150+Math.sin(a)*92}" y="${150-Math.cos(a)*92+8}" text-anchor="middle" font-family="Cormorant Garamond" font-weight="700" font-size="${i?20:28}" fill="${i?'#f6ead0':'#fff2b0'}">${t}</text>`}).join('')}
+  <path d="M150 22l-6 -10h12z" fill="#ff5a5a"/>
+  <g id="hand"><path d="M150 160L146 150L150 40L154 150Z" fill="#fff2b0"/><circle cx="150" cy="150" r="9" fill="url(#gold)"/></g>
+  <text id="fl" x="150" y="210" text-anchor="middle" font-family="Great Vibes" font-size="30" fill="#e7bf5a">${2026}</text>`;
+ const hand=svg.querySelector('#hand');
+ const loop=t=>{const dt=Math.min(50,t-(last||t))/1000;last=t;if(run){ang=(ang+sp*dt)%360;hand.setAttribute('transform',`rotate(${ang.toFixed(2)} 150 150)`)}raf=requestAnimationFrame(loop)};
+ const stop=()=>{if(wait)return;if(!run){run=true;wait=false;$('g3go').textContent='Stop !';$('g3r').textContent="Arrête l'aiguille pile sur minuit !";svg.querySelector('#fl').textContent='2026';return}
+  run=false;const d=Math.min(ang,360-ang),late=ang<180,secs=Math.round(d*10);let msg;
+  if(d<=2.5){streak++;lvl++;sp*=1.25;msg=`Pile à minuit ! Bonne année ! (${secs} s d'écart)`;svg.querySelector('#fl').textContent='2027';show();sfx([72,76,79,84,88,91,96],.09)}
+  else if(d<=9){streak++;msg=`Presque ! ${secs} secondes ${late?'après':'avant'} minuit.`;sfx([76,79],.07)}
+  else{streak=0;lvl=1;sp=140;const m=Math.round(d/6);msg=`Raté : ${m} minute${m>1?'s':''} ${late?'trop tard':'trop tôt'}. On recommence !`;sfx([60,55],.08)}
+  if(streak>best){best=streak;store.set('g3best',best);$('g3b').textContent=best}
+  $('g3n').textContent=lvl;$('g3s').textContent=streak;$('g3r').textContent=msg;$('g3go').textContent='Rejouer';wait=true;setTimeout(()=>wait=false,500)};
+ $('g3go').addEventListener('click',stop);svg.addEventListener('click',stop);
+ return{pause:()=>{cancelAnimationFrame(raf);raf=0},resume:()=>{if(!raf){last=0;raf=requestAnimationFrame(loop)}}}})();
+tabs.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.g==='g3')g3.resume()}));
+
+}
+</script>
+</body>
+</html>
