@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu du réveillon 2026</title>
 <meta name="claude:search" content="Menu animé du réveillon du Nouvel An 2026, noir et or, avec flûtes de champagne qui trinquent, feux d'artifice et une illustration animée pour chaque plat. On fait défiler l'apéritif, l'entrée, le trou normand, le plateau de fruits de mer, les fromages, l'omelette norvégienne flambée et les petites douceurs, avec un compte à rebours jusqu'à minuit et une musique au choix : valse du Beau Danube bleu, disco années 70 ou Auld Lang Syne en jazz, et un Bon appétit animé. Trois mini-jeux en bas de page : attraper les bouchons, un memory des plats et arrêter l'aiguille pile à minuit. Ressemble à une carte de menu de fête ou une invitation de soirée.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Menu">
+<script>window.goFull=()=>{try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement)){const r=f.call(e,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}catch(x){}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -707,7 +714,7 @@ $('own').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if
 $('track').addEventListener('change',()=>{const was=playing;if(mikaA&&!mikaA.paused){mikaA.pause();clearInterval(beatT)}else if(ownA&&!ownA.paused){ownA.pause()}else if(playing)stopMusic();playing=false;
  if(track()==='own'){if(!ownA)$('own').click();else{ownA.currentTime=0;ownA.play().catch(()=>{});playing=true}}else if(track()==='mika'){if(was){mika().play().catch(()=>{});playing=true;mikaFx()}}else if(was)startMusic();ui()});
 $('play').addEventListener('click',toggle);
-$('go').addEventListener('click',()=>{if(!playing&&(track()!=='own'||ownA))toggle();show();document.getElementById('aperitif').scrollIntoView({behavior:still?'auto':'smooth'})});
+$('go').addEventListener('click',()=>{window.goFull();if(!playing&&(track()!=='own'||ownA))toggle();show();document.getElementById('aperitif').scrollIntoView({behavior:still?'auto':'smooth'})});
 $('boom').addEventListener('click',show);$('boom2').addEventListener('click',show);
 setTimeout(show,600);
 

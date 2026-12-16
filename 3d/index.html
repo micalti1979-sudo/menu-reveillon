@@ -6,16 +6,23 @@
 <title>Menu du réveillon 2026 en 3D</title>
 <meta name="description" content="Menu du réveillon du Nouvel An 2026 en 3D : flûtes de champagne, plats modélisés en 3D, confettis dorés et feux d'artifice.">
 <meta name="theme-color" content="#0b0805">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Menu 3D">
+<script>window.goFull=()=>{try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&!(document.fullscreenElement||document.webkitFullscreenElement)){const r=f.call(e,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>{})}}catch(x){}};</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#f6ead0;--mute:#cdb98f;--gold:#e7bf5a;--gold2:#fff0b3}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;background:#0b0805;color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+html,body{margin:0;overscroll-behavior:none;background:#0b0805;color:var(--ink);font:18px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
 html{scroll-snap-type:y mandatory}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y}
-.s{position:relative;z-index:1;height:100svh;min-height:520px;display:flex;align-items:flex-end;justify-content:center;padding:0 max(16px,4vw) calc(max(22px,env(safe-area-inset-bottom)) + 70px);scroll-snap-align:start;pointer-events:none}
+.s{position:relative;z-index:1;height:100svh;padding-top:env(safe-area-inset-top);min-height:520px;display:flex;align-items:flex-end;justify-content:center;padding:0 max(16px,4vw) calc(max(22px,env(safe-area-inset-bottom)) + 70px);scroll-snap-align:start;pointer-events:none}
 .card{pointer-events:auto;width:min(560px,100%);padding:18px 22px 20px;border-radius:22px;background:linear-gradient(180deg,#140d06cc,#0b0805ee);border:1px solid #e7bf5a66;box-shadow:0 20px 60px #000c,inset 0 1px 0 #fff2}
 .script{font-family:"Great Vibes",cursive;font-weight:400}
 .gold{background:linear-gradient(100deg,#9a6c17,#e7bf5a 25%,#fff0b3 45%,#e7bf5a 60%,#9a6c17 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
@@ -89,7 +96,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
  <li>Café, soft, dijo pour les gaillards</li></ul></div></section>
 <section class="s" id="s9"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><div class="btns"><button id="boom">Tirer un feu d'artifice</button><a class="btn ghost" href="../#jeux">Jouer aux jeux</a></div></div></section>
 
-<div id="bar"><button id="prev" class="ghost" aria-label="Plat précédent">‹</button><div id="dots" aria-hidden="true"></div><button id="next" class="ghost" aria-label="Plat suivant">›</button><button id="play" aria-pressed="false">Musique</button></div>
+<div id="bar"><button id="prev" class="ghost" aria-label="Plat précédent">‹</button><div id="dots" aria-hidden="true"></div><button id="next" class="ghost" aria-label="Plat suivant">›</button><button id="play" aria-pressed="false">Musique</button><button id="fs" class="ghost" aria-label="Plein écran" hidden>⛶</button></div>
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
 <script type="module">
@@ -434,8 +441,9 @@ const audio=new Audio('../musique.mp3');audio.loop=true;audio.preload='none';let
 const ui=()=>{$('play').textContent=playing?'Couper':'Musique';$('play').setAttribute('aria-pressed',playing)};
 const play=()=>{audio.play().then(()=>{playing=true;ui()}).catch(()=>{playing=false;ui()})};
 $('play').onclick=()=>{if(playing){audio.pause();playing=false;ui()}else play()};
-$('go').onclick=()=>{if(!playing)play();for(let i=0;i<5;i++)setTimeout(()=>randomBurst(true),i*250);setTimeout(()=>goTo(1),900)};
+$('go').onclick=()=>{window.goFull();if(!playing)play();for(let i=0;i<5;i++)setTimeout(()=>randomBurst(true),i*250);setTimeout(()=>goTo(1),900)};
 
+{const can=document.fullscreenEnabled||document.webkitFullscreenEnabled;if(can){$('fs').hidden=false;$('fs').onclick=()=>{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else window.goFull()}}}
 /* compte à rebours */
 const tgt=new Date(2027,0,1);const pad=n=>String(n).padStart(2,'0');
 const tick=()=>{let s=Math.max(0,Math.floor((tgt-new Date())/1000));$('cd').textContent=Math.floor(s/86400);s%=86400;$('ch').textContent=pad(Math.floor(s/3600));s%=3600;$('cm').textContent=pad(Math.floor(s/60));$('cs').textContent=pad(s%60)};tick();setInterval(tick,1000);
