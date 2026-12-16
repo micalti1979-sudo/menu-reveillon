@@ -397,7 +397,53 @@ station(6,(s)=>{
   g.position.set(x,1.55,z);g.rotation.y=r;return g};
  const l1=langou(.3,-.2,.4),l2=langou(-.3,.4,2.6),l3=langou(.6,.6,-1);tray.add(l1,l2,l3);
  let t=0;every(dt=>{t+=dt;l1.rotation.z=Math.sin(t*1.5)*.04;l2.rotation.z=Math.sin(t*1.3+1)*.04});
- const lemonH=(x,z)=>{const g=new THREE.Group();const o=mesh(new THREE.SphereGeometry(.25,24,16,0,Math.PI*2,0,Math.PI/2),M.lemon);g.add(o);const f=mesh(new THREE.CircleGeometry(.24,24),M.lemonIn);f.rotation.x=Math.PI/2;g.add(f);g.rotation.x=Math.PI*.85;g.position.set(x,1.45,z);return g};tray.add(lemonH(1.5,.9),lemonH(-1.6,-.9));
+ const lemonH=(x,z)=>{const g=new THREE.Group();const o=mesh(new THREE.SphereGeometry(.25,24,16,0,Math.PI*2,0,Math.PI/2),M.lemon);g.add(o);const f=mesh(new THREE.CircleGeometry(.24,24),M.lemonIn);f.rotation.x=Math.PI/2;g.add(f);g.rotation.x=Math.PI*.85;g.position.set(x,1.45,z);return g};tray.add(lemonH(1.5,.9),lemonH(-1.6,-.9),lemonH(2.0,-.3));
+ // tube effilé le long d'une courbe (crevettes, bulots)
+ const taper=(curve,seg,rad,r0,fn)=>{const g=new THREE.TubeGeometry(curve,seg,r0,rad,false);const p=g.attributes.position,v=new THREE.Vector3(),c=new THREE.Vector3();for(let i=0;i<p.count;i++){const u=Math.floor(i/(rad+1))/seg;curve.getPointAt(Math.min(1,u),c);v.fromBufferAttribute(p,i);v.sub(c).multiplyScalar(fn(u)).add(c);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g};
+ const surf=(x,z)=>1.16+.26*Math.min(1,Math.hypot(x,z)/2.3);
+ // algues
+ const weedM=col(0x2f5a22,.55,{side:THREE.DoubleSide,clearcoat:.5});
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2+R(-.1,.1);const c=new THREE.CatmullRomCurve3([0,1,2,3].map(k=>new THREE.Vector3(Math.cos(a+k*.12)*(2.25-k*.12),surf(2.2,0)+.02+Math.sin(k*2)*.04,Math.sin(a+k*.12)*(2.25-k*.12))));const w=mesh(new THREE.TubeGeometry(c,20,.07,6,false),weedM);w.scale.y=.5;w.position.y=surf(2.2,0)*.5;tray.add(w)}
+ // crevettes roses
+ const shM=col(0xf3876a,.35,{clearcoat:.8,clearcoatRoughness:.2,sheen:.5,sheenColor:new THREE.Color(0xffd0b8)});
+ const shrimpC=new THREE.CatmullRomCurve3([[.0,.0,-.22],[.16,.06,-.15],[.24,.1,0],[.17,.08,.16],[0,.05,.22],[-.12,.02,.14]].map(p=>new THREE.Vector3(...p)));
+ const shrimpG=taper(shrimpC,48,12,.085,u=>u<.15?.75+u*1.6:1-.78*Math.pow((u-.15)/.85,1.3));
+ const shrimp=(x,z,r)=>{const g=new THREE.Group();g.add(mesh(shrimpG,shM));const tail=mesh(new THREE.ConeGeometry(.07,.14,3),shM,-.18,.02,.12);tail.rotation.set(0,0,Math.PI/2);tail.scale.z=.3;g.add(tail);
+  for(let k=0;k<5;k++){const rg=mesh(new THREE.TorusGeometry(.083-k*.008,.008,5,16),col(0xe46a4c,.4),0,0,0);const pt=shrimpC.getPointAt(.2+k*.12),tg=shrimpC.getTangentAt(.2+k*.12);rg.position.copy(pt);rg.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),tg);g.add(rg)}
+  const eye=mesh(new THREE.SphereGeometry(.022,8,6),M.black,.02,.06,-.27);g.add(eye);
+  [0,1].forEach(k=>{const an=new THREE.CatmullRomCurve3([[0,.02,-.24],[(k-.5)*.2,.08,-.45],[(k-.5)*.45,.05,-.7]].map(p=>new THREE.Vector3(...p)));g.add(mesh(new THREE.TubeGeometry(an,12,.006,4,false),shM))});
+  g.position.set(x,surf(x,z)+.03,z);g.rotation.y=r;g.scale.setScalar(1.15);return g};
+ // bulots et bigorneaux (spirale effilée)
+ const spiral=(turns,h,R0)=>new THREE.CatmullRomCurve3(Array.from({length:40},(_,i)=>{const t=i/39,a=t*turns*Math.PI*2,rr=R0*(1-t*.85);return new THREE.Vector3(Math.cos(a)*rr,t*h,Math.sin(a)*rr)}));
+ const whelkG=taper(spiral(3.2,.55,.13),90,10,.13,u=>1-u*.9);const winkG=taper(spiral(2.6,.22,.07),60,8,.075,u=>1-u*.88);
+ const whelkM=col(0xc9ad84,.55,{clearcoat:.3}),winkM=col(0x2b2724,.35,{clearcoat:.8});
+ const snail=(geo,m,x,z,sc,r)=>{const g=new THREE.Group();const sm=mesh(geo,m);g.add(sm);const ap=mesh(new THREE.CircleGeometry(.1,16),col(0xe8d6b8,.5),0,.02,0);ap.rotation.x=-Math.PI/2;sm.add(ap);g.rotation.set(Math.PI/2.3,r,0);g.position.set(x,surf(x,z)+.08*sc,z);g.scale.setScalar(sc);return g};
+ // palourdes
+ const clamM=col(0xd8cbb4,.45,{clearcoat:.5});
+ const clam=(x,z,r)=>{const g=new THREE.Group();const top=mesh(new THREE.SphereGeometry(.15,20,10,0,Math.PI*2,0,Math.PI/2),clamM);top.scale.set(1,.35,.8);top.rotation.z=-.35;top.position.y=.03;g.add(top);const bot=mesh(new THREE.SphereGeometry(.15,20,10,0,Math.PI*2,Math.PI/2,Math.PI/2),clamM);bot.scale.set(1,.35,.8);g.add(bot);g.position.set(x,surf(x,z)+.04,z);g.rotation.y=r;return g};
+ // tourteau, sur l'étage du haut
+ const crabM=col(0xc4471e,.45,{clearcoat:.6,clearcoatRoughness:.3}),crabD=col(0x2a1410,.4),crabU=col(0xe9b48a,.6);
+ const crab=()=>{const g=new THREE.Group();const body=mesh(lumpy(new THREE.SphereGeometry(.6,40,24),.06,9),crabM);body.scale.set(1,.42,.78);g.add(body);
+  const under=mesh(new THREE.SphereGeometry(.58,32,12,0,Math.PI*2,Math.PI/2,Math.PI/2),crabU,0,-.01,0);under.scale.set(1,.25,.76);g.add(under);
+  const legC=s=>new THREE.CatmullRomCurve3([[0,0,0],[.25,.15,0],[.55,.05,0],[.75,-.22,0]].map(p=>new THREE.Vector3(...p)));const legG=taper(legC(),24,8,.06,u=>1-u*.6);
+  for(const side of[-1,1])for(let k=0;k<4;k++){const l=mesh(legG,crabM);l.position.set(.12*side+(k-1.5)*.02,-.04,(k-1.5)*.22);l.rotation.y=side>0?-.35+(k-1.5)*.35:Math.PI+.35-(k-1.5)*.35;l.position.x+=side*.45;g.add(l)}
+  for(const side of[-1,1]){const cg=new THREE.Group();const arm=mesh(new THREE.CylinderGeometry(.07,.09,.45,10),crabM);arm.rotation.z=Math.PI/2;arm.position.x=.2;cg.add(arm);const palm=mesh(new THREE.SphereGeometry(.2,20,14),crabM,.5,.02,0);palm.scale.set(1.3,.75,.85);cg.add(palm);
+   const f1=mesh(new THREE.ConeGeometry(.07,.32,10),crabD,.78,.05,.05);f1.rotation.z=-Math.PI/2;f1.rotation.y=-.2;cg.add(f1);const f2=mesh(new THREE.ConeGeometry(.06,.28,10),crabD,.76,-.04,-.04);f2.rotation.z=-Math.PI/2+.15;f2.rotation.y=.25;cg.add(f2);
+   cg.position.set(.25*side,-.02,-.45);cg.rotation.y=side>0?Math.PI/2+.5:Math.PI/2-.5;g.add(cg)}
+  [-.12,.12].forEach(x=>g.add(mesh(new THREE.SphereGeometry(.035,8,6),M.black,x,.12,-.46)));
+  return g};
+ // étage : pied argenté + petit plateau de glace
+ tray.add(mesh(new THREE.CylinderGeometry(.08,.1,1.35,24),M.silver,0,1.85,0));
+ const up=new THREE.Group();up.position.y=2.45;tray.add(up);
+ up.add(lathe([[0,0],[.3,0],[1.2,.15],[1.35,.38],[1.37,.42],[1.28,.4],[1.1,.2],[0,.16]],M.silver,72));
+ const iceU=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.1,0),M.ice,90);for(let i=0;i<90;i++){const a=R(0,6.28),r=Math.sqrt(Math.random())*1.15;d.position.set(Math.cos(a)*r,.22+R(0,.08)+r*.12,Math.sin(a)*r);d.rotation.set(R(0,3),R(0,3),R(0,3));d.scale.setScalar(R(.7,1.3));d.updateMatrix();iceU.setMatrixAt(i,d.matrix)}up.add(iceU);
+ const cr=crab();cr.position.y=.55;cr.rotation.y=.6;up.add(cr);
+ for(let i=0;i<6;i++){const a=i/6*Math.PI*2+.3;const sh=shrimp(0,0,0);sh.position.set(Math.cos(a)*1.0,.42,Math.sin(a)*1.0);sh.rotation.y=-a;sh.scale.setScalar(.95);up.add(sh)}
+ // garniture du plateau du bas
+ [[1.75,-1.0,.3],[1.9,.2,1.5],[.9,1.75,2.8],[-.6,1.85,3.6],[-1.85,.3,4.5],[-1.2,-1.55,5.4],[.4,-1.85,.9],[1.2,-.3,2.2]].forEach(([x,z,r])=>tray.add(shrimp(x,z,r)));
+ [[.95,-1.35],[1.55,-.45],[-1.0,1.35],[-1.75,-.15],[.2,1.6],[-.6,-1.75],[1.35,1.2],[-1.55,1.0]].forEach(([x,z],i)=>tray.add(snail(whelkG,whelkM,x,z,1,i*1.3)));
+ for(let i=0;i<16;i++){const a=i/16*Math.PI*2+.2,r=R(1.2,1.6);tray.add(snail(winkG,winkM,Math.cos(a)*r,Math.sin(a)*r,1,i*2.1))}
+ [[.7,-.9],[-.85,-.95],[.95,.55],[-1.1,.55],[0,-1.25]].forEach(([x,z],i)=>tray.add(clam(x,z,i)));
 });
 
 /* 7 : fromages */
