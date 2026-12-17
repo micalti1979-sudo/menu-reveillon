@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="20261217002153">
-<script>(function(){var b="20261217002153";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
+<meta name="build" content="20261217002706">
+<script>(function(){var b="20261217002706";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu du réveillon 2026 en 3D</title>
@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
  <li>Fruits secs</li>
  <li>Bonbons pour les gourmands</li>
  <li>Café, soft, dijo pour les gaillards</li></ul><p class="accord"><b>Accord :</b> Armagnac ou Cognac avec le café</p></div></section>
-<section class="s" id="s10"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><div class="btns"><button id="boom">Tirer un feu d'artifice</button><button class="ghost" data-jeux>Jouer aux jeux</button></div></div></section>
+<section class="s" id="s10"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><div class="btns"><button id="boom">Tirer un feu d'artifice</button><button id="cotil">Lancer les cotillons</button><button class="ghost" data-jeux>Jouer aux jeux</button></div></div></section>
 
 <div id="bar"><button id="prev" class="ghost" aria-label="Plat précédent">‹</button><div id="dots" aria-hidden="true"></div><button id="next" class="ghost" aria-label="Plat suivant">›</button><button id="play" aria-pressed="false">Musique</button><button id="fs" class="ghost" aria-label="Plein écran" hidden>⛶</button><button class="ghost" data-jeux aria-label="Jeux">🎲</button></div>
 <div id="jx" hidden role="dialog" aria-label="Les jeux de la soirée"><button id="jxc" aria-label="Fermer les jeux">✕ Retour au menu</button><iframe id="jxf" title="Les jeux de la soirée"></iframe></div>
@@ -617,6 +617,26 @@ let lastDot=-1,seen=new Set();
 /* toucher = feu d'artifice */
 canvas.addEventListener('pointerdown',()=>randomBurst(true));
 document.addEventListener('click',e=>{if(e.target.closest('.s')&&!e.target.closest('.card'))randomBurst(true)});
+/* cotillons : confettis multicolores + serpentins + petit bruit de langue de belle-mère */
+const COLS=[0xff3b5c,0x2ec4ff,0xffd23f,0x7cff6b,0xff7ad9,0xa77bff,0xff8c2e,0xffffff];
+const KN=520,kon=new THREE.InstancedMesh(new THREE.PlaneGeometry(.15,.1),new THREE.MeshStandardMaterial({color:0xffffff,metalness:.25,roughness:.45,side:THREE.DoubleSide,emissive:0x222222}),KN);
+kon.instanceMatrix.setUsage(THREE.DynamicDrawUsage);kon.frustumCulled=false;scene.add(kon);const kd=[],ko=new THREE.Object3D(),kc=new THREE.Color();
+for(let i=0;i<KN;i++){kd.push({p:new THREE.Vector3(0,-999,0),v:new THREE.Vector3(),r:new THREE.Vector3(),w:new THREE.Vector3(),l:0});kc.setHex(COLS[i%COLS.length]);kon.setColorAt(i,kc)}
+const serp=[];
+const serpGeo=(()=>{const pts=[];for(let i=0;i<=60;i++){const t=i/60,a=t*Math.PI*9;pts.push(new THREE.Vector3(Math.cos(a)*.16,-t*2.2,Math.sin(a)*.16))}const c=new THREE.CatmullRomCurve3(pts);const g=new THREE.TubeGeometry(c,160,.03,5,false);g.scale(1,1,.25);return g})();
+const party=()=>{const y0=ST[10].g.position.y;let k=0;
+ for(const side of[-1,1])for(let i=0;i<KN/2;i++){const d=kd[k++];d.p.set(side*R(3.2,4),y0+R(-.5,.3),R(0,2));const sp=R(6,10);d.v.set(-side*R(1.5,4.5),sp,R(-1.5,1.5));d.r.set(R(0,6),R(0,6),R(0,6));d.w.set(R(-9,9),R(-9,9),R(-9,9));d.l=R(4,6)}
+ for(let i=0;i<14;i++){const side=i%2?1:-1;const m=new THREE.Mesh(serpGeo,new THREE.MeshStandardMaterial({color:COLS[i%COLS.length],roughness:.4,metalness:.2,side:THREE.DoubleSide,emissive:COLS[i%COLS.length],emissiveIntensity:.15}));
+  m.position.set(side*R(3,3.8),y0+R(-.4,.4),R(0,1.6));m.scale.setScalar(R(.8,1.2));scene.add(m);serp.push({m,v:new THREE.Vector3(-side*R(2,4.5),R(7,10),R(-1,1)),w:R(-3,3),l:R(5,6.5)})}
+ try{const ac=new (window.AudioContext||window.webkitAudioContext)();for(let j=0;j<2;j++){const t0=ac.currentTime+j*.18,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(380+j*90,t0);o.frequency.linearRampToValueAtTime(560+j*90,t0+.35);f.type='lowpass';f.frequency.value=1800;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.12,t0+.03);g.gain.setValueAtTime(.12,t0+.3);g.gain.linearRampToValueAtTime(0,t0+.45);o.connect(f).connect(g).connect(ac.destination);o.start(t0);o.stop(t0+.5)}setTimeout(()=>ac.close(),1500)}catch(e){}
+};
+every(dt=>{let any=false;for(let i=0;i<KN;i++){const d=kd[i];if(d.l<=0){if(d.p.y>-998){d.p.y=-999;ko.position.copy(d.p);ko.updateMatrix();kon.setMatrixAt(i,ko.matrix);any=true}continue}any=true;d.l-=dt;
+  d.v.y-=9*dt;d.v.multiplyScalar(1-dt*1.6);if(d.v.y<-1.4)d.v.y=-1.4;d.p.addScaledVector(d.v,dt);d.p.x+=Math.sin(d.l*3+i)*dt*.4;d.r.addScaledVector(d.w,dt);
+  ko.position.copy(d.p);ko.rotation.set(d.r.x,d.r.y,d.r.z);ko.scale.setScalar(Math.min(1,d.l*2));ko.updateMatrix();kon.setMatrixAt(i,ko.matrix)}
+ if(any)kon.instanceMatrix.needsUpdate=true;
+ for(let i=serp.length-1;i>=0;i--){const S=serp[i];S.l-=dt;S.v.y-=7*dt;S.v.multiplyScalar(1-dt*1.2);if(S.v.y<-1.1)S.v.y=-1.1;S.m.position.addScaledVector(S.v,dt);S.m.rotation.y+=S.w*dt;S.m.rotation.z=Math.sin(S.l*2)*.3;
+  if(S.l<=0){scene.remove(S.m);S.m.material.dispose();serp.splice(i,1)}}});
+$('cotil').onclick=()=>{party();setTimeout(party,900)};
 $('boom').onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>randomBurst(true),i*220)};
 
 /* musique */
