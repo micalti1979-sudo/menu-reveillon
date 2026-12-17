@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="20261217002706">
-<script>(function(){var b="20261217002706";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
+<meta name="build" content="20261217004558">
+<script>(function(){var b="20261217004558";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu du réveillon 2026 en 3D</title>
@@ -64,7 +64,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
 #prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 .hero .card{padding:14px 18px 16px}@media(max-width:600px){.hero h1{font-size:76px}.hero .sub{font-size:28px}.hero .hint{display:none}.count{margin:6px 0 10px}.count b{font-size:24px}}
 @media(min-width:900px){.s{justify-content:flex-end;align-items:center;padding-bottom:70px}}
-#bar{transition:opacity .5s,transform .5s}#bar.hid{opacity:0;pointer-events:none}</style>
+#bar{transition:opacity .5s,transform .5s}#bar.hid{opacity:0;pointer-events:none}.ba{display:block;width:100%;margin:0 0 12px;font:700 clamp(14px,4.4vw,22px)/1.15 "Cormorant Garamond",serif;letter-spacing:.3px;white-space:nowrap;padding:14px 8px;animation:bap 1.6s ease-in-out infinite;box-shadow:0 0 24px #e7bf5a88}@keyframes bap{50%{transform:scale(1.04);box-shadow:0 0 40px #ffd77acc}}.ba.on{background:linear-gradient(180deg,#fff,#ffd86b 50%,#e39b2a)}.bam{margin:12px 0 0;font-size:15px;color:var(--mute)}.bam label{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.bam button{min-height:30px;padding:4px 10px;font-size:14px;margin-left:6px}</style>
 </head>
 <body>
 <div id="load"><div class="script gold">Menu</div><p id="lt">Préparation de la table en 3D…</p><div id="prog"><i></i></div></div>
@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
  <li>Fruits secs</li>
  <li>Bonbons pour les gourmands</li>
  <li>Café, soft, dijo pour les gaillards</li></ul><p class="accord"><b>Accord :</b> Armagnac ou Cognac avec le café</p></div></section>
-<section class="s" id="s10"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><div class="btns"><button id="boom">Tirer un feu d'artifice</button><button id="cotil">Lancer les cotillons</button><button class="ghost" data-jeux>Jouer aux jeux</button></div></div></section>
+<section class="s" id="s10"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><button id="ba" class="ba">BOONNNNNE ANNÉEEEEEEE !!!!!</button><div class="btns"><button id="boom">Tirer un feu d'artifice</button><button id="cotil">Lancer les cotillons</button><button class="ghost" data-jeux>Jouer aux jeux</button></div><p class="bam"><label for="baf">🎵 Choisir la musique du bouton</label><input id="baf" type="file" accept="audio/*" hidden><span id="ban"></span></p></div></section>
 
 <div id="bar"><button id="prev" class="ghost" aria-label="Plat précédent">‹</button><div id="dots" aria-hidden="true"></div><button id="next" class="ghost" aria-label="Plat suivant">›</button><button id="play" aria-pressed="false">Musique</button><button id="fs" class="ghost" aria-label="Plein écran" hidden>⛶</button><button class="ghost" data-jeux aria-label="Jeux">🎲</button></div>
 <div id="jx" hidden role="dialog" aria-label="Les jeux de la soirée"><button id="jxc" aria-label="Fermer les jeux">✕ Retour au menu</button><iframe id="jxf" title="Les jeux de la soirée"></iframe></div>
@@ -637,6 +637,50 @@ every(dt=>{let any=false;for(let i=0;i<KN;i++){const d=kd[i];if(d.l<=0){if(d.p.y
  for(let i=serp.length-1;i>=0;i--){const S=serp[i];S.l-=dt;S.v.y-=7*dt;S.v.multiplyScalar(1-dt*1.2);if(S.v.y<-1.1)S.v.y=-1.1;S.m.position.addScaledVector(S.v,dt);S.m.rotation.y+=S.w*dt;S.m.rotation.z=Math.sin(S.l*2)*.3;
   if(S.l<=0){scene.remove(S.m);S.m.material.dispose();serp.splice(i,1)}}});
 $('cotil').onclick=()=>{party();setTimeout(party,900)};
+/* bouton BONNE ANNÉE : morceau festif original (synthé WebAudio) ou musique choisie sur le téléphone (gardée localement, jamais envoyée) */
+let baCtx=null,baStop=null,baEl=null,baBlob=null,baName='';
+const idb=(mode,fn)=>new Promise(res=>{try{const r=indexedDB.open('menu-reveillon',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>{const tx=r.result.transaction('f',mode);const q=fn(tx.objectStore('f'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>res(null)};r.onerror=()=>res(null)}catch(e){res(null)}});
+const baLabel=()=>{$('ban').innerHTML=baBlob?' · '+baName.replace(/[<>&]/g,'')+' <button class="ghost" id="bax">Retirer</button>':'';if(baBlob)$('bax').onclick=()=>{baBlob=null;baName='';idb('readwrite',st=>st.delete('ba'));baLabel()}};
+idb('readonly',st=>st.get('ba')).then(v=>{if(v&&v.blob){baBlob=v.blob;baName=v.name||'ma musique';baLabel()}});
+$('baf').onchange=e=>{const f=e.target.files[0];if(!f)return;baBlob=f;baName=f.name;idb('readwrite',st=>st.put({blob:f,name:f.name},'ba'));baLabel()};
+const zouk=()=>{
+ const ac=baCtx||(baCtx=new (window.AudioContext||window.webkitAudioContext)());ac.resume();
+ const out=ac.createGain();out.gain.value=.5;const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;const sh=ac.createWaveShaper();const cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv[i]=Math.tanh(x*1.2)}sh.curve=cv;out.connect(comp).connect(sh).connect(ac.destination);
+ const T0=ac.currentTime+.08,BPM=124,b=60/BPM,s16=b/4,BAR=4*b;const nodes=[];
+ const nb=(()=>{const n=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return n})();
+ const env=(g,t,a,v,r)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0005,t+a+r)};
+ const osc=(type,f,t,a,v,r,cut,dst=out)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);let n=o;if(cut){const fl=ac.createBiquadFilter();fl.type='lowpass';fl.frequency.value=cut;o.connect(fl);n=fl}n.connect(g).connect(dst);env(g,t,a,v,r);o.start(t);o.stop(t+a+r+.05);nodes.push(o);return o};
+ const noise=(t,v,r,type,f,q=1)=>{const n=ac.createBufferSource();n.buffer=nb;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();n.connect(fl).connect(g).connect(out);env(g,t,.002,v,r);n.start(t,Math.random()*.5);n.stop(t+r+.05);nodes.push(n)};
+ const kick=t=>{const o=osc('sine',150,t,.003,.9,.28);o.frequency.exponentialRampToValueAtTime(45,t+.18)};
+ const mid=n=>440*Math.pow(2,(n-69)/12);
+ // grille originale : Fa – Sol – Mi m – La m (x4), puis pont Ré m – Sol – Do – Do
+ const prog=[[53,[65,69,72]],[55,[67,71,74]],[52,[64,67,71]],[57,[69,72,76]]],bridge=[[50,[62,65,69]],[55,[67,71,74]],[48,[64,67,72]],[48,[64,67,72]]];
+ // mélodie originale (numéros MIDI, -1 = silence), 2 mesures en double-croches
+ const hookA=[77,-1,76,-1,74,-1,72,-1,74,-1,-1,72,69,-1,-1,-1, 79,-1,77,-1,76,-1,74,-1,76,-1,-1,74,71,-1,-1,-1];
+ const hookB=[76,-1,74,-1,72,-1,71,-1,72,-1,-1,71,67,-1,69,-1, 72,-1,74,-1,76,-1,79,-1,81,-1,-1,79,76,-1,-1,-1];
+ const tib=[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0];
+ const BARS=24;
+ // intro : montée + « foule »
+ const sw=osc('sawtooth',110,T0,.05,.05,BAR*1.2,900);sw.frequency.exponentialRampToValueAtTime(880,T0+BAR);
+ for(let k=0;k<6;k++)noise(T0+k*.25,.06+k*.02,.6,'bandpass',900+k*150,.6);
+ for(let bar=1;bar<BARS;bar++){const t=T0+bar*BAR;const P=(bar>=17&&bar<21)?bridge:prog;const [root,ch]=P[(bar-1)%4];const full=bar>=5;
+  for(let q=0;q<4;q++){kick(t+q*b);if(q%2)noise(t+q*b,.35,.16,'bandpass',1500,.8)}
+  for(let i=0;i<16;i++){const ts=t+i*s16;if(tib[i])osc('square',1900,ts,.001,.05,.03,4000);if(full||i%2==0)noise(ts,i%4==2?.06:.03,.04,'highpass',7000)}
+  [[0,1],[6,1],[8,1],[11,0],[14,1]].forEach(([i,o])=>osc('triangle',mid(root-12+(o?0:7)),t+i*s16,.005,.5,s16*2.2,700));
+  [2,6,10,14].forEach(i=>ch.forEach(n=>osc('sawtooth',mid(n),t+i*s16,.004,.045,.12,2600)));
+  if(full){const H=(bar>=17&&bar<21)?null:((bar-5)%4<2?hookA:hookB);if(H){const off=((bar-5)%2)*16;for(let i=0;i<16;i++){const n=H[off+i];if(n>0){osc('square',mid(n),t+i*s16,.01,.06,.22,3200);osc('triangle',mid(n+12),t+i*s16,.01,.05,.2)}}}}
+  if(bar>=17&&bar<21)ch.forEach((n,k)=>osc('sawtooth',mid(n+12),t,.3,.04,BAR*.9,1800));
+  if(bar%4==0)noise(t+BAR-b,.2,b,'highpass',3000)}
+ const end=T0+BARS*BAR;osc('sawtooth',mid(60),end,.01,.12,2.5,2200);osc('sawtooth',mid(64),end,.01,.1,2.5,2200);osc('sawtooth',mid(67),end,.01,.1,2.5,2200);kick(end);noise(end,.4,1.6,'highpass',4000);
+ const timer=setTimeout(()=>{$('ba').classList.remove('on');baStop=null},(end-ac.currentTime+2.5)*1000);
+ return()=>{clearTimeout(timer);out.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{nodes.forEach(n=>{try{n.stop()}catch(e){}});out.disconnect()},300)}};
+const baOff=()=>{if(baStop){baStop();baStop=null}if(baEl){baEl.pause();URL.revokeObjectURL(baEl.src);baEl=null}$('ba').classList.remove('on')};
+$('ba').onclick=()=>{
+ if(playing){audio.pause();playing=false;ui()}
+ baOff();$('ba').classList.add('on');
+ if(baBlob){baEl=new Audio(URL.createObjectURL(baBlob));baEl.onended=baOff;baEl.play().catch(()=>{baEl=null;baStop=zouk()})}else baStop=zouk();
+ for(let i=0;i<8;i++)setTimeout(()=>randomBurst(true),i*260);party();setTimeout(party,1200);setTimeout(party,2600)};
+$('play').addEventListener('click',baOff,true);
 $('boom').onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>randomBurst(true),i*220)};
 
 /* musique */
