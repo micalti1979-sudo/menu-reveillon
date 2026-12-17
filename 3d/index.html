@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="20261216235734">
-<script>(function(){var b="20261216235734";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
+<meta name="build" content="20261217000144">
+<script>(function(){var b="20261217000144";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu du réveillon 2026 en 3D</title>
@@ -314,7 +314,7 @@ station(2,(s)=>{
  for(let i=0;i<9;i++){const a=i/9*Math.PI*2;ps.add(sw(Math.cos(a)*.55,CUT-.08,Math.sin(a)*.55,-a+Math.PI/2,fills[i%5]))}
  for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;ps.add(sw(Math.cos(a)*.25,CUT-.02,Math.sin(a)*.25,-a+Math.PI/2,fills[(i+2)%5]))}
  const lidG=new THREE.Group();lidG.position.y=CUT;ps.add(lidG);
- const lid=lathe([[0,.46],[.3,.43],[.58,.33],[.76,.2],[.86,.06],[.87,0],[.8,0],[.78,.03],[.6,.06],[0,.08]],crust,64);lid.geometry=lumpy(lid.geometry,.012,7);lidG.add(lid);
+ const lid=lathe([[0,.08],[.6,.06],[.78,.03],[.8,0],[.87,0],[.86,.06],[.76,.2],[.58,.33],[.3,.43],[0,.46]],crust,64);lid.geometry=lumpy(lid.geometry,.012,7);lidG.add(lid);
  const lidIn=mesh(new THREE.CircleGeometry(.8,48),M.crumb,0,.002,0);lidIn.rotation.x=Math.PI/2;lidG.add(lidIn);
  for(let i=0;i<4;i++){const sc=mesh(new THREE.TorusGeometry(.5,.012,6,24,.9),col(0x7a4513,.8),0,0,0);sc.position.set(-.3+i*.2,.3,0);sc.rotation.set(0,Math.PI/2,0);sc.scale.set(1,.55,1);lidG.add(sc)}
  let t=0;every(dt=>{t+=dt;const c=(t%5)/5;const up=c<.25?0:c<.42?(c-.25)/.17:c<.78?1:c<.95?1-(c-.78)/.17:0;const e=up*up*(3-2*up);
