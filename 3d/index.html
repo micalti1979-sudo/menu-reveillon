@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="20261218192413">
-<script>(function(){var b="20261218192413";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
+<meta name="build" content="20261218192837">
+<script>(function(){var b="20261218192837";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu du réveillon 2026 en 3D</title>
@@ -64,7 +64,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
 #prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
 .hero .card{padding:14px 18px 16px}@media(max-width:600px){.hero h1{font-size:76px}.hero .sub{font-size:28px}.hero .hint{display:none}.count{margin:6px 0 10px}.count b{font-size:24px}}
 @media(min-width:900px){.s{justify-content:flex-end;align-items:center;padding-bottom:70px}}
-#bar{transition:opacity .5s,transform .5s}#bar.hid{opacity:0;pointer-events:none}.ba{display:block;}.ba[hidden]{display:none}.ba{width:100%;margin:0 0 12px;font:700 clamp(14px,4.4vw,22px)/1.15 "Cormorant Garamond",serif;letter-spacing:.3px;white-space:nowrap;padding:14px 8px;animation:bap 1.6s ease-in-out infinite;box-shadow:0 0 24px #e7bf5a88}@keyframes bap{50%{transform:scale(1.04);box-shadow:0 0 40px #ffd77acc}}.ba.on{background:linear-gradient(180deg,#fff,#ffd86b 50%,#e39b2a)}.bam{margin:12px 0 0;font-size:15px;color:var(--mute)}.bam label{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.bam button{min-height:30px;padding:4px 10px;font-size:14px;margin-left:6px}</style>
+#bar{transition:opacity .5s,transform .5s}#bar.hid{opacity:0;pointer-events:none}.ba{display:block;}.ba[hidden],#boom[hidden],#cotil[hidden]{display:none}.ba{width:100%;margin:0 0 12px;font:700 clamp(14px,4.4vw,22px)/1.15 "Cormorant Garamond",serif;letter-spacing:.3px;white-space:nowrap;padding:14px 8px;animation:bap 1.6s ease-in-out infinite;box-shadow:0 0 24px #e7bf5a88}@keyframes bap{50%{transform:scale(1.04);box-shadow:0 0 40px #ffd77acc}}.ba.on{background:linear-gradient(180deg,#fff,#ffd86b 50%,#e39b2a)}.bam{margin:12px 0 0;font-size:15px;color:var(--mute)}.bam label{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.bam button{min-height:30px;padding:4px 10px;font-size:14px;margin-left:6px}</style>
 </head>
 <body>
 <div id="load"><div class="script gold">Menu</div><p id="lt">Préparation de la table en 3D…</p><div id="prog"><i></i></div></div>
@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
  <li>Fruits secs</li>
  <li>Bonbons pour les gourmands</li>
  <li>Café, soft, dijo pour les gaillards</li></ul><p class="accord"><b>Accord :</b> Armagnac ou Cognac avec le café</p></div></section>
-<section class="s" id="s10"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><button id="ba" class="ba" hidden>BOONNNNNE ANNÉEEEEEEE !!!!!</button><div class="btns"><button id="boom">Tirer un feu d'artifice</button><button id="cotil">Lancer les cotillons</button><button class="ghost" data-jeux>Jouer aux jeux</button></div><p class="bam"><label for="baf">🎵 Choisir la musique du bouton</label><input id="baf" type="file" accept="audio/*" hidden><span id="ban"></span></p></div></section>
+<section class="s" id="s10"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><button id="ba" class="ba" hidden>BOONNNNNE ANNÉEEEEEEE !!!!!</button><div class="btns"><button id="boom" hidden>Tirer un feu d'artifice</button><button id="cotil" hidden>Lancer les cotillons</button><button class="ghost" data-jeux>Jouer aux jeux</button></div><p class="bam"><label for="baf">🎵 Choisir la musique du bouton</label><input id="baf" type="file" accept="audio/*" hidden><span id="ban"></span></p></div></section>
 
 <div id="bar"><button id="prev" class="ghost" aria-label="Plat précédent">‹</button><div id="dots" aria-hidden="true"></div><button id="next" class="ghost" aria-label="Plat suivant">›</button><button id="play" aria-pressed="false">Musique</button><button id="fs" class="ghost" aria-label="Plein écran" hidden>⛶</button><button class="ghost" data-jeux aria-label="Jeux">🎲</button></div>
 <div id="jx" hidden role="dialog" aria-label="Les jeux de la soirée"><button id="jxc" aria-label="Fermer les jeux">✕ Retour au menu</button><iframe id="jxf" title="Les jeux de la soirée"></iframe></div>
@@ -682,7 +682,7 @@ $('ba').onclick=()=>{
  for(let i=0;i<8;i++)setTimeout(()=>randomBurst(true),i*260);party();setTimeout(party,1200);setTimeout(party,2600)};
 $('play').addEventListener('click',baOff,true);
 /* le bouton BONNE ANNÉE n'apparaît qu'à partir du 1er janvier 2027 à minuit (heure du téléphone) */
-{const NY=new Date(2027,0,1).getTime();let shown=false;const chk=()=>{if(shown)return;if(Date.now()>=NY||location.search.includes('an2027')){shown=true;$('ba').hidden=false;if(document.visibilityState==='visible'&&Date.now()-NY<60000)for(let i=0;i<6;i++)setTimeout(()=>randomBurst(true),i*300)}};chk();setInterval(chk,1000)}
+{const NY=new Date(2027,0,1).getTime();let shown=false;const chk=()=>{if(shown)return;if(Date.now()>=NY||location.search.includes('an2027')){shown=true;['ba','boom','cotil'].forEach(id=>$(id).hidden=false);if(document.visibilityState==='visible'&&Date.now()-NY<60000)for(let i=0;i<6;i++)setTimeout(()=>randomBurst(true),i*300)}};chk();setInterval(chk,1000)}
 $('boom').onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>randomBurst(true),i*220)};
 
 /* musique */
