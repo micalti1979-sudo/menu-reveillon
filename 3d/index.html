@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="20261217004558">
-<script>(function(){var b="20261217004558";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
+<meta name="build" content="20261218191700">
+<script>(function(){var b="20261218191700";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu du réveillon 2026 en 3D</title>
@@ -674,11 +674,11 @@ const zouk=()=>{
  const end=T0+BARS*BAR;osc('sawtooth',mid(60),end,.01,.12,2.5,2200);osc('sawtooth',mid(64),end,.01,.1,2.5,2200);osc('sawtooth',mid(67),end,.01,.1,2.5,2200);kick(end);noise(end,.4,1.6,'highpass',4000);
  const timer=setTimeout(()=>{$('ba').classList.remove('on');baStop=null},(end-ac.currentTime+2.5)*1000);
  return()=>{clearTimeout(timer);out.gain.setTargetAtTime(0,ac.currentTime,.05);setTimeout(()=>{nodes.forEach(n=>{try{n.stop()}catch(e){}});out.disconnect()},300)}};
-const baOff=()=>{if(baStop){baStop();baStop=null}if(baEl){baEl.pause();URL.revokeObjectURL(baEl.src);baEl=null}$('ba').classList.remove('on')};
+const baOff=()=>{if(baStop){baStop();baStop=null}if(baEl){baEl.pause();if(baEl.src.startsWith('blob:'))URL.revokeObjectURL(baEl.src);baEl=null}$('ba').classList.remove('on')};
 $('ba').onclick=()=>{
  if(playing){audio.pause();playing=false;ui()}
  baOff();$('ba').classList.add('on');
- if(baBlob){baEl=new Audio(URL.createObjectURL(baBlob));baEl.onended=baOff;baEl.play().catch(()=>{baEl=null;baStop=zouk()})}else baStop=zouk();
+ baEl=new Audio(baBlob?URL.createObjectURL(baBlob):'../bonne-annee.mp3');baEl.onended=baOff;baEl.play().catch(()=>{baEl=null;baStop=zouk()});
  for(let i=0;i<8;i++)setTimeout(()=>randomBurst(true),i*260);party();setTimeout(party,1200);setTimeout(party,2600)};
 $('play').addEventListener('click',baOff,true);
 $('boom').onclick=()=>{for(let i=0;i<6;i++)setTimeout(()=>randomBurst(true),i*220)};
