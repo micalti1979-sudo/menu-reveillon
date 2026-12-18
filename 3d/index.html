@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="20261218192837">
-<script>(function(){var b="20261218192837";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
+<meta name="build" content="20261218193345">
+<script>(function(){var b="20261218193345";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu du réveillon 2026 en 3D</title>
@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
  <li>Fruits secs</li>
  <li>Bonbons pour les gourmands</li>
  <li>Café, soft, dijo pour les gaillards</li></ul><p class="accord"><b>Accord :</b> Armagnac ou Cognac avec le café</p></div></section>
-<section class="s" id="s10"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><button id="ba" class="ba" hidden>BOONNNNNE ANNÉEEEEEEE !!!!!</button><div class="btns"><button id="boom" hidden>Tirer un feu d'artifice</button><button id="cotil" hidden>Lancer les cotillons</button><button class="ghost" data-jeux>Jouer aux jeux</button></div><p class="bam"><label for="baf">🎵 Choisir la musique du bouton</label><input id="baf" type="file" accept="audio/*" hidden><span id="ban"></span></p></div></section>
+<section class="s" id="s10"><div class="card" style="text-align:center"><h2 class="script gold">Bonne année !</h2><p style="margin:0 0 12px;color:var(--mute);font-size:20px">Que 2027 soit pétillante, gourmande et pleine de rires autour de la table.</p><button id="ba" class="ba" hidden>BOONNNNNE ANNÉEEEEEEE !!!!!</button><div class="btns"><button id="boom" hidden>Tirer un feu d'artifice</button><button id="cotil" hidden>Lancer les cotillons</button><button class="ghost" data-jeux>Jouer aux jeux</button></div></div></section>
 
 <div id="bar"><button id="prev" class="ghost" aria-label="Plat précédent">‹</button><div id="dots" aria-hidden="true"></div><button id="next" class="ghost" aria-label="Plat suivant">›</button><button id="play" aria-pressed="false">Musique</button><button id="fs" class="ghost" aria-label="Plein écran" hidden>⛶</button><button class="ghost" data-jeux aria-label="Jeux">🎲</button></div>
 <div id="jx" hidden role="dialog" aria-label="Les jeux de la soirée"><button id="jxc" aria-label="Fermer les jeux">✕ Retour au menu</button><iframe id="jxf" title="Les jeux de la soirée"></iframe></div>
@@ -640,9 +640,7 @@ $('cotil').onclick=()=>{party();setTimeout(party,900)};
 /* bouton BONNE ANNÉE : morceau festif original (synthé WebAudio) ou musique choisie sur le téléphone (gardée localement, jamais envoyée) */
 let baCtx=null,baStop=null,baEl=null,baBlob=null,baName='';
 const idb=(mode,fn)=>new Promise(res=>{try{const r=indexedDB.open('menu-reveillon',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>{const tx=r.result.transaction('f',mode);const q=fn(tx.objectStore('f'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>res(null)};r.onerror=()=>res(null)}catch(e){res(null)}});
-const baLabel=()=>{$('ban').innerHTML=baBlob?' · '+baName.replace(/[<>&]/g,'')+' <button class="ghost" id="bax">Retirer</button>':'';if(baBlob)$('bax').onclick=()=>{baBlob=null;baName='';idb('readwrite',st=>st.delete('ba'));baLabel()}};
-idb('readonly',st=>st.get('ba')).then(v=>{if(v&&v.blob){baBlob=v.blob;baName=v.name||'ma musique';baLabel()}});
-$('baf').onchange=e=>{const f=e.target.files[0];if(!f)return;baBlob=f;baName=f.name;idb('readwrite',st=>st.put({blob:f,name:f.name},'ba'));baLabel()};
+idb('readwrite',st=>st.delete('ba'));
 const zouk=()=>{
  const ac=baCtx||(baCtx=new (window.AudioContext||window.webkitAudioContext)());ac.resume();
  const out=ac.createGain();out.gain.value=.5;const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;const sh=ac.createWaveShaper();const cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv[i]=Math.tanh(x*1.2)}sh.curve=cv;out.connect(comp).connect(sh).connect(ac.destination);
