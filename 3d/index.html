@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="20261218194959">
-<script>(function(){var b="20261218194959";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
+<meta name="build" content="20261226205132">
+<script>(function(){var b="20261226205132";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu du réveillon 2026 en 3D</title>
@@ -90,7 +90,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
 <section class="s" id="s5"><div class="card"><h2 class="script gold">Trou normand</h2><ul>
  <li>Petit sorbet de pomme sur un lit de calva</li></ul><p class="accord"><b>Accord :</b> Calvados du Pays d'Auge</p></div></section>
 <section class="s" id="s6"><div class="card"><h2 class="script gold">Plat</h2><ul>
- <li>Plateaux de fruits de mer du coin<span class="pair">arrosés d'un bon blanc d'Alsace</span></li></ul><p class="accord"><b>Accord :</b> Riesling d'Alsace</p></div></section>
+ <li>Plateaux de fruits de mer du coin<span class="pair">arrosés d'un bon blanc d'Alsace</span></li></ul><p class="accord"><b>Accord :</b> Gewurztraminer d'Alsace</p></div></section>
 <section class="s" id="s7"><div class="card"><h2 class="script gold">Fromage</h2><ul>
  <li>Plateau de fromage avec un panaché divin de comté, chèvre, emmental, pavé et autre maroilles<span class="pair">avec un bon bordeaux pas tout jeune</span></li></ul><p class="accord"><b>Accord :</b> Bordeaux rouge, Saint-Émilion</p></div></section>
 <section class="s" id="s8"><div class="card"><h2 class="script gold">Dessert</h2><ul>
@@ -144,7 +144,7 @@ const radial=(stops,size=128)=>{const cv=document.createElement('canvas');cv.wid
 const glowTex=radial([[0,'rgba(255,240,190,1)'],[.25,'rgba(255,200,110,.6)'],[1,'rgba(255,180,80,0)']]);
 const shadowTex=radial([[0,'rgba(0,0,0,.75)'],[.6,'rgba(0,0,0,.35)'],[1,'rgba(0,0,0,0)']]);
 const flameTex=(()=>{const cv=document.createElement('canvas');cv.width=64;cv.height=128;const g=cv.getContext('2d');const gr=g.createRadialGradient(32,92,2,32,80,60);gr.addColorStop(0,'rgba(255,255,220,1)');gr.addColorStop(.25,'rgba(255,200,80,.95)');gr.addColorStop(.6,'rgba(255,110,20,.6)');gr.addColorStop(1,'rgba(200,40,0,0)');g.fillStyle=gr;g.beginPath();g.moveTo(32,2);g.bezierCurveTo(60,50,58,120,32,124);g.bezierCurveTo(6,120,4,50,32,2);g.fill();const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t})();
-const labelTex=(txt,sub,bg='#efe3c6',fg='#5a1020')=>{const cv=document.createElement('canvas');cv.width=512;cv.height=256;const g=cv.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,512,256);g.strokeStyle='#b8862a';g.lineWidth=10;g.strokeRect(14,14,484,228);g.fillStyle=fg;g.textAlign='center';g.font='italic 700 78px Georgia,serif';g.fillText(txt,256,120);g.font='600 48px Georgia,serif';g.fillText(sub,256,195);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+const labelTex=(txt,sub,bg='#efe3c6',fg='#5a1020')=>{const cv=document.createElement('canvas');cv.width=512;cv.height=256;const g=cv.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,512,256);g.strokeStyle='#b8862a';g.lineWidth=10;g.strokeRect(14,14,484,228);g.fillStyle=fg;g.textAlign='center';g.font='italic 700 78px Georgia,serif';g.fillText(txt,256,120,450);g.font='600 48px Georgia,serif';g.fillText(sub,256,195,450);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
 
 /* matériaux */
 const M={
@@ -569,7 +569,7 @@ pourRig(ST[2].g,{glass:'flute',bottle:'champ',liq:champ,label:'Champagne',sub:'R
 pourRig(ST[3].g,{glass:'wine',bottle:'moel',liq:gold,label:'Jurançon',sub:'moelleux'});
 pourRig(ST[4].g,{glass:'wine',bottle:'sanc',liq:ries,label:'Sancerre',sub:'blanc',lbg:'#f4efe2',lfg:'#3a2a10'});
 pourRig(ST[5].g,{glass:'shot',bottle:'calva',liq:M.calva,label:'Calvados',sub:"Pays d'Auge",bs:.8,at:[-1.7,0,2.1]});
-pourRig(ST[6].g,{glass:'wine',bottle:'alsace',liq:ries,label:'Riesling',sub:'Alsace',lbg:'#f4efe2',lfg:'#1f4a22',at:[-2.1,0,2.5]});
+pourRig(ST[6].g,{glass:'wine',bottle:'alsace',liq:gold,label:'Gewurztraminer',sub:'Alsace',lbg:'#f4efe2',lfg:'#1f4a22',at:[-2.1,0,2.5]});
 pourRig(ST[7].g,{glass:'wine',bottle:'bord',liq:M.red,label:'Bordeaux',sub:'1998'});
 pourRig(ST[8].g,{glass:'flute',bottle:'champ',liq:champ,label:'Champagne',sub:'demi-sec',lbg:'#141008',lfg:'#f0cd7a'});
 pourRig(ST[9].g,{glass:'snifter',bottle:'armag',liq:brown,label:'Armagnac',sub:"hors d'âge",bs:.85});
