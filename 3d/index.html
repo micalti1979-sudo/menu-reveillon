@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="build" content="20261226205618">
-<script>(function(){var b="20261226205618";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
+<meta name="build" content="20261229125341">
+<script>(function(){var b="20261229125341";try{fetch(location.pathname+"?nc="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="build" content="([^"]+)"/);if(m&&m[1]!==b&&!sessionStorage.getItem("rl"+m[1])){sessionStorage.setItem("rl"+m[1],"1");var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.href)}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Menu du réveillon 2026 en 3D</title>
@@ -84,7 +84,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
  <li>Pain surprise de la campagne</li>
  <li>Champagne rémois pour faire couler</li></ul><p class="accord"><b>Accord :</b> Champagne brut de Reims</p></div></section>
 <section class="s" id="s3"><div class="card"><h2 class="script gold">Première entrée</h2><ul>
- <li>Foie gras du Sud-Ouest accompagné d'un petit moelleux qui passe bien</li></ul><p class="accord"><b>Accord :</b> Jurançon moelleux</p></div></section>
+ <li>Foie gras du Sud-Ouest accompagné d'un petit Jurançon qui passe bien</li></ul><p class="accord"><b>Accord :</b> Jurançon moelleux</p></div></section>
 <section class="s" id="s4"><div class="card"><h2 class="script gold">Deuxième entrée</h2><ul>
  <li>Pancakes de pommes de terre au saumon fumé</li></ul><p class="accord"><b>Accord :</b> Sancerre blanc</p></div></section>
 <section class="s" id="s5"><div class="card"><h2 class="script gold">Trou normand</h2><ul>
@@ -98,7 +98,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offs
  <li>Omelette norvégienne à l'ancienne</li>
  <li>Champagne pour arroser la nouvelle année</li></ul><p class="accord"><b>Accord :</b> Champagne demi-sec</p></div></section>
 <section class="s" id="s9"><div class="card"><h2 class="script gold">Petites douceurs</h2><p class="pair" style="margin:-4px 0 8px;font-size:20px">pour prolonger la soirée</p><ul>
- <li>Assortiment de macarons</li>
+ <li>Petits cannelés Bordelais</li>
  <li>Fruits secs</li>
  <li>Bonbons pour les gourmands</li>
  <li>Café, soft, dijo pour les gaillards</li></ul><p class="accord"><b>Accord :</b> Armagnac ou Cognac avec le café</p></div></section>
@@ -526,11 +526,18 @@ station(8,(s)=>{
 
 /* 9 : douceurs */
 station(9,(s)=>{
- const mac=(c,f,x,y,z,r=0)=>{const g=new THREE.Group();const m=col(c,.55,{sheen:.6,sheenColor:new THREE.Color(0xffffff)});const half=[[0,0],[.3,0],[.36,.03],[.4,.08],[.38,.13],[.28,.2],[0,.22]];const top=lathe(half,m,40);top.position.y=.17;g.add(top);const bot=lathe(half,m,40);bot.rotation.x=Math.PI;bot.position.y=.13;g.add(bot);
-  const fm=mesh(new THREE.CylinderGeometry(.33,.33,.06,40),col(f,.6),0,.15,0);g.add(fm);const foot=mesh(new THREE.TorusGeometry(.37,.035,6,40),m,0,.17,0);foot.rotation.x=Math.PI/2;foot.scale.z=.6;g.add(foot);g.position.set(x,y,z);g.rotation.set(r,R(0,3),0);return g};
- const cols=[[0xf28bb1,0xfff1f6],[0xa6d47a,0xf5ffe6],[0xf3b562,0xfff2d8],[0x6b3f2a,0xe8c9a8],[0xb9a4e6,0xf6f0ff],[0xf6d84b,0xfffbe0],[0x7ec8e3,0xf0fbff]];
- const pyr=new THREE.Group();pyr.position.set(-1.4,0,0);s.add(pyr);let k=0;
- [[3,.0],[2,.42],[1,.84]].forEach(([n,y],row)=>{for(let i=0;i<n;i++)for(let j=0;j<n;j++){if(row===0&&(i+j)%2&&n>2)continue;const[c,f]=cols[k++%cols.length];pyr.add(mac(c,f,(i-(n-1)/2)*.82,y,(j-(n-1)/2)*.82))}});
+ // petits cannelés bordelais : moule cannelé (16 côtes), croûte caramélisée, dessus bombé plus foncé
+ const canG=(()=>{const R0=.3,H=.56,N=16;const g=new THREE.CylinderGeometry(R0*.88,R0,H,96,8,false);const p=g.attributes.position,v=new THREE.Vector3();
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const a=Math.atan2(v.z,v.x),r=Math.hypot(v.x,v.z);if(r>.05){const u=(v.y+H/2)/H;const k=1-.085*Math.pow(Math.abs(Math.cos(a*N/2)),.6)*(1-.25*u);v.x*=k;v.z*=k}p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();g.translate(0,H/2,0);return g})();
+ const canM=new THREE.MeshPhysicalMaterial({color:0x5a2408,roughness:.35,clearcoat:.8,clearcoatRoughness:.3,sheen:.4,sheenColor:new THREE.Color(0xc9701e)});
+ const canTop=new THREE.MeshPhysicalMaterial({color:0x3c1805,roughness:.5,clearcoat:.6});
+ const cannele=(x,y,z)=>{const g=new THREE.Group();g.add(mesh(canG,canM));const top=mesh(new THREE.SphereGeometry(.262,32,12,0,Math.PI*2,0,Math.PI/2),canTop,0,.56,0);top.scale.y=.22;g.add(top);
+  const rim=mesh(new THREE.TorusGeometry(.255,.025,8,48),canM,0,.56,0);rim.rotation.x=Math.PI/2;g.add(rim);g.position.set(x,y,z);g.rotation.y=R(0,3);return g};
+ const pyr=new THREE.Group();pyr.position.set(-1.4,0,0);s.add(pyr);
+ // assiette
+ {const pl=lathe([[0,0],[1.0,0],[1.25,.06],[1.32,.1],[1.33,.13],[1.27,.11],[1.0,.06],[0,.05]],M.porcelain,72);pl.position.set(-1.4,0,0);s.add(pl)}
+ for(let i=0;i<7;i++){const a=i/7*Math.PI*2;pyr.add(cannele(Math.cos(a)*.78,.06,Math.sin(a)*.78))}
+ pyr.add(cannele(-.2,.06,0),cannele(.25,.06,.05));
  let t=0;every(dt=>{t+=dt;pyr.children.forEach((m,i)=>{m.position.y=m.userData.y??(m.userData.y=m.position.y);m.position.y=m.userData.y+Math.max(0,Math.sin(t*2.4-i*.6))*.06})});
  // café
  const cup=new THREE.Group();cup.position.set(1.4,0,-.2);s.add(cup);
